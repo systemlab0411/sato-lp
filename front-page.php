@@ -58,7 +58,7 @@
                 <p class="ttl-en home-synergy__title-en" lang="en">GROUP SYNERGY</p>
                 <h2 class="ttl-ja home-synergy__title-ja" id="synergy-title">SATO GROUPの強み</h2>
             </div>
-            <p class="home-synergy__lead"><span><span class="home-synergy__number">6</span>つの事業で、岡山のこれからをつくる。</span></p>
+            <p class="home-synergy__lead"><span><span class="i-bl"><span class="home-synergy__number">6</span>つの事業で、</span><wbr><span class="i-bl">岡山のこれからをつくる。</span></span></p>
             <div class="home-synergy__content">
                 <div class="home-synergy__description">
                     <p>SATO GROUPは、<br>
