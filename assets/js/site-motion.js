@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!gsap || !ScrollTrigger || !document.querySelector('.main')) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    // タッチ端末のアドレスバー伸縮による小さな高さ変更では、全体を再計算しません。
+    // 横幅変更・画面回転など、通常のリサイズ判定はScrollTriggerに任せます。
+    ScrollTrigger.config({ ignoreMobileResize: true });
     const media = gsap.matchMedia();
     const revealed = new WeakSet();
     const settings = {
@@ -116,22 +119,31 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         document.addEventListener('focusin', revealFocused);
 
-        let refreshFrame = null;
-        function refresh() {
-            if (refreshFrame !== null) return;
-            refreshFrame = window.requestAnimationFrame(function() {
-                refreshFrame = null;
-                ScrollTrigger.refresh();
-            });
+        let active = true;
+        let refreshTimer = null;
+        let refreshPending = false;
+
+        function flushRefresh() {
+            if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+            refreshTimer = null;
+            if (!active || !refreshPending || ScrollTrigger.isScrolling()) return;
+            refreshPending = false;
+            ScrollTrigger.refresh();
         }
+
+        function refresh() {
+            if (!active) return;
+            refreshPending = true;
+            if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+            // load・pageshow・フォント確定が続いても、まとめて1回だけ再計算します。
+            refreshTimer = window.setTimeout(flushRefresh, 150);
+        }
+
         window.addEventListener('load', refresh);
         window.addEventListener('pageshow', refresh);
-        // 遅延画像とWebフォントによる高さの変化に追従します。
-        document.addEventListener('load', refreshImage, true);
-        function refreshImage(event) {
-            if (event.target.tagName === 'IMG') refresh();
-        }
-        let active = true;
+        // 画像枠はwidth・heightやaspect-ratioで確保済みのため、画像ごとのrefreshは不要です。
+        // 慣性スクロール中の再計算を避け、停止後に保留分を実行します。
+        ScrollTrigger.addEventListener('scrollEnd', flushRefresh);
         if (document.fonts) {
             document.fonts.ready.then(function() { if (active) refresh(); });
         }
@@ -139,9 +151,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         return function() {
             active = false;
-            if (refreshFrame !== null) window.cancelAnimationFrame(refreshFrame);
+            refreshPending = false;
+            if (refreshTimer !== null) window.clearTimeout(refreshTimer);
             document.removeEventListener('focusin', revealFocused);
-            document.removeEventListener('load', refreshImage, true);
+            ScrollTrigger.removeEventListener('scrollEnd', flushRefresh);
             window.removeEventListener('load', refresh);
             window.removeEventListener('pageshow', refresh);
         };

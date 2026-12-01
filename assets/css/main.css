@@ -1791,7 +1791,7 @@ img {
 @media (max-width: 1080px) {
   .home-hero {
     height: calc(100vh - var(--admin-bar-height) - var(--mobile-header-height));
-    height: calc(100dvh - var(--admin-bar-height) - var(--mobile-header-height));
+    height: calc(100svh - var(--admin-bar-height) - var(--mobile-header-height));
   }
 }
 
