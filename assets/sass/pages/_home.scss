@@ -67,6 +67,11 @@
   }
 }
 
+// JSが有効な場合だけ、GSAPが開始状態を設定するまでコピーを隠します。
+[data-hero-intro='pending'] .js-reveal-group--intro {
+  visibility: hidden;
+}
+
 .home-hero__copy {
   position: absolute;
   top: 50%;

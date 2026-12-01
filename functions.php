@@ -40,6 +40,11 @@ add_action('after_setup_theme', 'hook_after_setup_theme');//after_setup_theme �
 // -----------------------------------------------------------------
 function my_enqueue_scripts() {
 
+    // FVのちらつき防止用。本文の描画より先に実行するためheadで読み込みます。
+    if (is_front_page()) {
+        wp_enqueue_script('hero-intro', get_template_directory_uri() . '/assets/js/hero-intro.js', array(), filemtime(get_theme_file_path('/assets/js/hero-intro.js')), false);
+    }
+
     //webFont
     //GoogleFonts zen-kaku
     wp_enqueue_style('zen-kaku-gothic-new', 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');

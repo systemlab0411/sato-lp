@@ -20,7 +20,7 @@
                 <?php endforeach; ?>
             </div>
         </div>
-        <div class="home-hero__copy js-reveal-group" data-motion-delay="0.2" data-motion-stagger="0.2">
+        <div class="home-hero__copy js-reveal-group js-reveal-group--intro" data-motion-delay="0.2" data-motion-stagger="0.2">
             <h1 class="home-hero__title js-reveal" id="hero-title">人と街に夢を</h1>
             <p class="home-hero__lead js-reveal" lang="en">Dreams for people and cities</p>
         </div>

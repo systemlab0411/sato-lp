@@ -1850,6 +1850,10 @@ img {
   }
 }
 
+[data-hero-intro=pending] .js-reveal-group--intro {
+  visibility: hidden;
+}
+
 .home-hero__copy {
   position: absolute;
   top: 50%;

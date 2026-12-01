@@ -1,8 +1,12 @@
 document.addEventListener('DOMContentLoaded', function() {
     const gsap = window.gsap;
     const ScrollTrigger = window.ScrollTrigger;
+    const heroIntro = window.satoHeroIntro;
     // CDNの読み込みに失敗しても、通常の表示と操作を維持します。
-    if (!gsap || !ScrollTrigger || !document.querySelector('.main')) return;
+    if (!gsap || !ScrollTrigger || !document.querySelector('.main')) {
+        if (heroIntro) heroIntro.finish(false);
+        return;
+    }
 
     gsap.registerPlugin(ScrollTrigger);
     // タッチ端末のアドレスバー伸縮による小さな高さ変更では、全体を再計算しません。
@@ -23,7 +27,10 @@ document.addEventListener('DOMContentLoaded', function() {
         mobile: '(max-width: 1080px)',
         reduceMotion: '(prefers-reduced-motion: reduce)'
     }, function(context) {
-        if (context.conditions.reduceMotion) return;
+        if (context.conditions.reduceMotion) {
+            if (heroIntro) heroIntro.finish(false);
+            return;
+        }
         const distance = context.conditions.mobile ? 12 : 24;
         const animations = [];
 
@@ -35,6 +42,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
 
         function reveal(root, candidates) {
+            const introGroup = root.classList.contains('js-reveal-group--intro');
+            // 事前処理の読み込み失敗時やフォールバック表示後は、コピーを再び消しません。
+            if (introGroup && (!heroIntro || heroIntro.skipped)) {
+                candidates.forEach(function(target) { revealed.add(target); });
+                return;
+            }
             const targets = candidates.filter(function(target) {
                 // PCで非表示の元画像は、SPに切り替えたときに設定します。
                 if (revealed.has(target) || !target.getClientRects().length) return false;
@@ -45,6 +58,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 return true;
             });
             if (!targets.length) return;
+            if (introGroup && heroIntro && heroIntro.pending) {
+                gsap.set(targets, { opacity: 0 });
+            }
 
             // DOM順と表示順が異なる文章は、PCでは右から、SPでは上から並べます。
             if (root.classList.contains('js-reveal-group--reading-order')) {
@@ -107,6 +123,8 @@ document.addEventListener('DOMContentLoaded', function() {
         document.querySelectorAll('.js-reveal').forEach(function(target) {
             if (!target.closest('.js-reveal-group')) reveal(target, [target]);
         });
+        // コピーの初期opacityを設定し終えてから、描画前の非表示を解除します。
+        if (heroIntro) heroIntro.finish(true);
 
         // キーボードで移動したリンクを、非表示のままにしません。
         function revealFocused(event) {
