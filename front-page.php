@@ -27,7 +27,7 @@
         <button class="home-hero__toggle" type="button" aria-controls="hero-track" hidden>スライドショーを停止</button>
     </section>
     <section class="home-concept" aria-labelledby="concept-title">
-        <div class="home-concept__background" aria-hidden="true">
+        <div class="home-concept__background js-parallax" aria-hidden="true">
             <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="1000" alt="" loading="lazy" decoding="async">
         </div>
         <div class="home-concept__content cnt js-reveal-group js-reveal-group--reading-order" data-motion-stagger="0.35">
@@ -50,9 +50,9 @@
         </div>
     </section>
     <section class="home-synergy" id="group-synergy" aria-labelledby="synergy-title">
-        <img class="home-synergy__vector home-synergy__vector--yellow" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-yellow.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="home-synergy__vector home-synergy__vector--green" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-green.svg" width="566" height="615" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="home-synergy__vector home-synergy__vector--blue" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-blue.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="home-synergy__vector home-synergy__vector--yellow js-parallax" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-yellow.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="home-synergy__vector home-synergy__vector--green js-parallax" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-green.svg" width="566" height="615" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="home-synergy__vector home-synergy__vector--blue js-parallax" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-blue.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <div class="home-synergy__inner cnt">
             <div class="home-synergy__header t-center js-reveal-group" data-motion-stagger="0.16">
                 <p class="ttl-en home-synergy__title-en js-reveal" lang="en">GROUP SYNERGY</p>

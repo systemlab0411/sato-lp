@@ -126,6 +126,25 @@ document.addEventListener('DOMContentLoaded', function() {
         // コピーの初期opacityを設定し終えてから、描画前の非表示を解除します。
         if (heroIntro) heroIntro.finish(true);
 
+        // 出現アニメーションと分け、背景の縦移動だけをスクロールへ連動させます。
+        document.querySelectorAll('.js-parallax').forEach(function(target) {
+            const section = target.closest('section');
+            const travel = parseFloat(window.getComputedStyle(target).getPropertyValue('--parallax-distance'));
+            if (!section || !Number.isFinite(travel) || travel <= 0) return;
+            gsap.fromTo(target, {
+                '--parallax-offset': -travel + 'px'
+            }, {
+                '--parallax-offset': travel + 'px',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+        });
+
         // キーボードで移動したリンクを、非表示のままにしません。
         function revealFocused(event) {
             animations.forEach(function(animation) {

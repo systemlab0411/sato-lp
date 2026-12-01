@@ -1928,12 +1928,28 @@ img {
   }
 }
 
+.js-parallax {
+  --parallax-distance: 300px;
+  translate: 0 var(--parallax-offset, 0px);
+}
+@media (max-width: 1080px) {
+  .js-parallax {
+    --parallax-distance: 100px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-parallax {
+    --parallax-distance: 0px;
+    translate: none;
+  }
+}
+
 .home-concept__background {
   position: absolute;
-  top: 0;
+  top: calc(var(--parallax-distance, 0px) * -1);
   left: 50%;
   width: 2560px;
-  height: 100%;
+  height: calc(100% + var(--parallax-distance, 0px) * 2);
   overflow: hidden;
   transform: translateX(-50%);
   pointer-events: none;

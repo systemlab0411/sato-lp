@@ -136,13 +136,26 @@
   }
 }
 
-// グラデーション込みの書き出し画像を、2560×1000pxで中央に配置します。
+.js-parallax {
+  --parallax-distance: 300px;
+  // 既存transformの中央寄せ・回転・反転と独立して縦移動させます。
+  translate: 0 var(--parallax-offset, 0px);
+  @include note {
+    --parallax-distance: 100px;
+  }
+  @include reduced-motion {
+    --parallax-distance: 0px;
+    translate: none;
+  }
+}
+
+// グラデーション込みの画像に、パララックスの移動量分だけ上下の余裕を持たせます。
 .home-concept__background {
   position: absolute;
-  top: 0;
+  top: calc(var(--parallax-distance, 0px) * -1);
   left: 50%;
   width: 2560px;
-  height: 100%;
+  height: calc(100% + var(--parallax-distance, 0px) * 2);
   overflow: hidden;
   transform: translateX(-50%);
   pointer-events: none;
