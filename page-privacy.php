@@ -2,9 +2,9 @@
 <main class="main">
     <section class="u-page__header" aria-labelledby="privacy-title">
         <div class="cnt">
-            <div class="u-page__header-inner">
-                <p class="ttl-en" lang="en">PRIVACY POLICY</p>
-                <h1 class="ttl-ja" id="privacy-title">プライバシーポリシー</h1>
+            <div class="u-page__header-inner js-reveal-group" data-motion-delay="0.2" data-motion-stagger="0.16">
+                <p class="ttl-en js-reveal" lang="en">PRIVACY POLICY</p>
+                <h1 class="ttl-ja js-reveal" id="privacy-title">プライバシーポリシー</h1>
             </div>
         </div>
     </section>

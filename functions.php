@@ -40,6 +40,11 @@ add_action('after_setup_theme', 'hook_after_setup_theme');//after_setup_theme �
 // -----------------------------------------------------------------
 function my_enqueue_scripts() {
 
+    // FVのちらつき防止用。本文の描画より先に実行するためheadで読み込みます。
+    if (is_front_page()) {
+        wp_enqueue_script('hero-intro', get_template_directory_uri() . '/assets/js/hero-intro.js', array(), filemtime(get_theme_file_path('/assets/js/hero-intro.js')), false);
+    }
+
     //webFont
     //GoogleFonts zen-kaku
     wp_enqueue_style('zen-kaku-gothic-new', 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
@@ -91,6 +96,7 @@ function my_enqueue_scripts() {
     wp_enqueue_script("my", get_template_directory_uri() . "/assets/js/script.js", array("jquery"), filemtime(get_theme_file_path('/assets/js/script.js')), null, true);
     wp_enqueue_script('header-menu', get_template_directory_uri() . '/assets/js/header-menu.js', array(), filemtime(get_theme_file_path('/assets/js/header-menu.js')), true);
     wp_enqueue_script('header-position', get_template_directory_uri() . '/assets/js/header-position.js', array(), filemtime(get_theme_file_path('/assets/js/header-position.js')), true);
+    wp_enqueue_script('site-motion', get_template_directory_uri() . '/assets/js/site-motion.js', array('gsap-main', 'gsap-scroll'), filemtime(get_theme_file_path('/assets/js/site-motion.js')), array('strategy' => 'defer', 'in_footer' => true));
     if (is_front_page()) {
         wp_enqueue_script('home-hero-slideshow', get_template_directory_uri() . '/assets/js/hero-slideshow.js', array(), filemtime(get_theme_file_path('/assets/js/hero-slideshow.js')), true);
         wp_enqueue_script('home-company-scroll', get_template_directory_uri() . '/assets/js/company-scroll.js', array(), filemtime(get_theme_file_path('/assets/js/company-scroll.js')), true);

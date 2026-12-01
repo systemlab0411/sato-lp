@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 		if (pausedByUser || document.hidden || !inView) animation.pause();
 		else animation.play();
 		toggle.textContent = pausedByUser ? '▷' : '||';
+		toggle.setAttribute('aria-label', pausedByUser ? 'スライドショーを再生' : 'スライドショーを停止');
 	}
 
 	function updateAnimation() {

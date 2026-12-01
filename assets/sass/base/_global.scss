@@ -250,6 +250,7 @@ $main-color: map.get($colors, "main-color");
 
   // nav-height
   --side-nav-width: 339px;
+  --mobile-header-height: 76px;
   --admin-bar-height: 0px;
   .admin-bar {
     --admin-bar-height: 32px;

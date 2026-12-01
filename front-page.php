@@ -11,7 +11,7 @@
             'hero-exterior-2.webp',
         );
         ?>
-        <div class="home-hero__photos" aria-hidden="true">
+        <div class="home-hero__photos js-reveal js-reveal--image" aria-hidden="true">
             <div class="home-hero__track" id="hero-track" data-hero-speed="40">
                 <?php foreach ($hero_images as $hero_index => $hero_image) : ?>
                     <div class="home-hero__photo">
@@ -20,45 +20,45 @@
                 <?php endforeach; ?>
             </div>
         </div>
-        <div class="home-hero__copy">
-            <h1 class="home-hero__title" id="hero-title">人と街に夢を</h1>
-            <p class="home-hero__lead" lang="en">Dreams for people and cities</p>
+        <div class="home-hero__copy js-reveal-group js-reveal-group--intro" data-motion-delay="0.2" data-motion-stagger="0.2">
+            <h1 class="home-hero__title js-reveal" id="hero-title">人と街に夢を</h1>
+            <p class="home-hero__lead js-reveal" lang="en">Dreams for people and cities</p>
         </div>
         <button class="home-hero__toggle" type="button" aria-controls="hero-track" hidden>スライドショーを停止</button>
     </section>
     <section class="home-concept" aria-labelledby="concept-title">
-        <div class="home-concept__background" aria-hidden="true">
+        <div class="home-concept__background js-parallax" aria-hidden="true">
             <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="1000" alt="" loading="lazy" decoding="async">
         </div>
-        <div class="home-concept__content cnt">
-            <h2 class="home-concept__title" id="concept-title">
+        <div class="home-concept__content cnt js-reveal-group js-reveal-group--reading-order" data-motion-stagger="0.35">
+            <h2 class="home-concept__title js-reveal" data-motion-delay="0.35" id="concept-title">
                 <span class="home-concept__vertical">岡山を、</span>
                 <span class="home-concept__vertical">もっとステキに。</span>
             </h2>
             <div class="home-concept__body">
                 <p class="home-concept__statement">
-                    <span class="home-concept__vertical">建物をつくる。</span>
-                    <span class="home-concept__vertical">道をつくる。</span>
-                    <span class="home-concept__vertical">暮らしをつくる。</span>
-                    <span class="home-concept__vertical">人を支える。</span>
+                    <span class="home-concept__vertical js-reveal">建物をつくる。</span>
+                    <span class="home-concept__vertical js-reveal">道をつくる。</span>
+                    <span class="home-concept__vertical js-reveal">暮らしをつくる。</span>
+                    <span class="home-concept__vertical js-reveal">人を支える。</span>
                 </p>
                 <p class="home-concept__closing">
-                    <span class="home-concept__vertical">人と街のよりよい</span>
-                    <span class="home-concept__vertical">未来のために。</span>
+                    <span class="home-concept__vertical js-reveal">人と街のよりよい</span>
+                    <span class="home-concept__vertical js-reveal">未来のために。</span>
                 </p>
             </div>
         </div>
     </section>
     <section class="home-synergy" id="group-synergy" aria-labelledby="synergy-title">
-        <img class="home-synergy__vector home-synergy__vector--yellow" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-yellow.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="home-synergy__vector home-synergy__vector--green" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-green.svg" width="566" height="615" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img class="home-synergy__vector home-synergy__vector--blue" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-blue.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="home-synergy__vector home-synergy__vector--yellow js-parallax" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-yellow.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="home-synergy__vector home-synergy__vector--green js-parallax" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-green.svg" width="566" height="615" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="home-synergy__vector home-synergy__vector--blue js-parallax" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-decoration-blue.svg" width="498" height="465" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <div class="home-synergy__inner cnt">
-            <div class="home-synergy__header t-center">
-                <p class="ttl-en home-synergy__title-en" lang="en">GROUP SYNERGY</p>
-                <h2 class="ttl-ja home-synergy__title-ja" id="synergy-title">SATO GROUPの強み</h2>
+            <div class="home-synergy__header t-center js-reveal-group" data-motion-stagger="0.16">
+                <p class="ttl-en home-synergy__title-en js-reveal" lang="en">GROUP SYNERGY</p>
+                <h2 class="ttl-ja home-synergy__title-ja js-reveal" id="synergy-title">SATO GROUPの強み</h2>
             </div>
-            <p class="home-synergy__lead"><span><span class="home-synergy__number">6</span>つの事業で、岡山のこれからをつくる。</span></p>
+            <p class="home-synergy__lead js-reveal" data-motion-delay="0.15"><span><span class="i-bl"><span class="home-synergy__number">6</span>つの事業で、</span><wbr><span class="i-bl">岡山のこれからをつくる。</span></span></p>
             <div class="home-synergy__content">
                 <div class="home-synergy__description">
                     <p>SATO GROUPは、<br>
@@ -77,23 +77,23 @@
                     <div class="home-synergy__diagram">
                         <img class="home-synergy__hub" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-hub.svg" width="277" height="320" alt="" loading="lazy">
                         <img class="home-synergy__logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-logo.svg" width="143" height="120" alt="SATO GROUP" loading="lazy">
-                        <ul class="home-synergy__domains">
-                            <li class="home-synergy__domain home-synergy__domain--construction">
+                        <ul class="home-synergy__domains js-reveal-group" data-motion-stagger="0.1" data-motion-delay="0.15">
+                            <li class="home-synergy__domain home-synergy__domain--construction js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-construction.svg" width="138" height="138" alt="" loading="lazy"><span>建設</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--housing">
+                            <li class="home-synergy__domain home-synergy__domain--housing js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-housing.svg" width="138" height="138" alt="" loading="lazy"><span>住宅</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--infrastructure">
+                            <li class="home-synergy__domain home-synergy__domain--infrastructure js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-infrastructure.svg" width="138" height="138" alt="" loading="lazy"><span>土木<br>インフラ</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--welfare">
+                            <li class="home-synergy__domain home-synergy__domain--welfare js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-welfare.svg" width="138" height="138" alt="" loading="lazy"><span>福祉<br>地域づくり</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--equipment">
+                            <li class="home-synergy__domain home-synergy__domain--equipment js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-equipment.svg" width="138" height="138" alt="" loading="lazy"><span>設備工事<br>技術</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--materials">
+                            <li class="home-synergy__domain home-synergy__domain--materials js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-materials.svg" width="138" height="138" alt="" loading="lazy"><span>資材<br>砕石</span>
                             </li>
                         </ul>
@@ -104,9 +104,9 @@
     </section>
     <section class="home-companies" id="group-companies" aria-labelledby="companies-title">
         <div class="home-companies__intro cnt t-center">
-            <div class="home-companies__header">
-                <p class="ttl-en home-companies__title-en" lang="en">GROUP COMPANIES</p>
-                <h2 class="ttl-ja home-companies__title-ja" id="companies-title">グループ企業</h2>
+            <div class="home-companies__header js-reveal-group" data-motion-stagger="0.16">
+                <p class="ttl-en home-companies__title-en js-reveal" lang="en">GROUP COMPANIES</p>
+                <h2 class="ttl-ja home-companies__title-ja js-reveal" id="companies-title">グループ企業</h2>
             </div>
             <p class="home-companies__lead">サトウ・ホールディングス株式会社を持株会社として、<br>
                 各社それぞれの分野で培ってきた専門性を活かしながら、<br>
@@ -253,12 +253,12 @@
             <?php foreach ($home_companies as $home_company) : ?>
                 <li class="home-companies__item">
                     <article class="home-companies__article" id="<?php echo esc_attr($home_company['id']); ?>" aria-labelledby="<?php echo esc_attr($home_company['id'] . '-title'); ?>">
-                        <div class="home-companies__main-image">
+                        <div class="home-companies__main-image js-reveal js-reveal--image">
                             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $home_company['main_image']['src']); ?>" width="<?php echo esc_attr($home_company['main_image']['width']); ?>" height="<?php echo esc_attr($home_company['main_image']['height']); ?>" alt="<?php echo esc_attr($home_company['main_image']['alt']); ?>" loading="lazy" decoding="async">
                         </div>
                         <div class="home-companies__details">
                             <div class="home-companies__profile">
-                                <h3 class="home-companies__name" id="<?php echo esc_attr($home_company['id'] . '-title'); ?>"><?php echo esc_html($home_company['name']); ?></h3>
+                                <h3 class="home-companies__name js-reveal" id="<?php echo esc_attr($home_company['id'] . '-title'); ?>"><?php echo esc_html($home_company['name']); ?></h3>
                                 <?php if (!empty($home_company['heading']) || !empty($home_company['paragraphs'])) : ?>
                                     <div class="home-companies__summary">
                                         <?php if (!empty($home_company['heading'])) : ?>
@@ -310,9 +310,9 @@
                                     <?php endif; ?>
                                 </dl>
                             </div>
-                            <ul class="home-companies__gallery" aria-label="<?php echo esc_attr($home_company['name'] . 'の写真'); ?>">
+                            <ul class="home-companies__gallery js-reveal-group" data-motion-stagger="0.14" aria-label="<?php echo esc_attr($home_company['name'] . 'の写真'); ?>">
                                 <?php foreach ($home_company['gallery'] as $home_company_image_position => $home_company_image) : ?>
-                                    <li class="home-companies__gallery-image home-companies__gallery-image--<?php echo esc_attr($home_company_image_position); ?>">
+                                    <li class="js-reveal js-reveal--image home-companies__gallery-image home-companies__gallery-image--<?php echo esc_attr($home_company_image_position); ?>">
                                         <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $home_company_image['src']); ?>" width="<?php echo esc_attr($home_company_image['width']); ?>" height="<?php echo esc_attr($home_company_image['height']); ?>" alt="<?php echo esc_attr($home_company_image['alt']); ?>" loading="lazy" decoding="async">
                                     </li>
                                 <?php endforeach; ?>
@@ -327,17 +327,17 @@
         <div class="home-recruit__inner cnt">
             <div class="home-recruit__card">
                 <p class="home-recruit__decoration" lang="en" aria-hidden="true">RECRUIT</p>
-                <div class="home-recruit__copy">
-                    <div class="home-recruit__message">
+                <div class="home-recruit__copy js-reveal-group" data-motion-stagger="0.18">
+                    <div class="home-recruit__message js-reveal">
                         <h2 class="home-recruit__title" id="recruit-title">岡山のこれからを、<br>一緒に作りませんか</h2>
                         <p class="home-recruit__description">佐藤建設の採用情報はこちらからご覧いただけます。</p>
                     </div>
-                    <a class="home-recruit__link" href="<?php echo esc_url('https://satoukensetsu-recruit.jp/'); ?>" target="_blank" rel="noopener noreferrer" aria-label="佐藤建設の採用サイト（別タブで開く）">
+                    <a class="home-recruit__link js-reveal" href="<?php echo esc_url('https://satoukensetsu-recruit.jp/'); ?>" target="_blank" rel="noopener noreferrer" aria-label="佐藤建設の採用サイト（別タブで開く）">
                         <span>採用サイトはこちら</span>
                         <span class="home-recruit__link-icon" aria-hidden="true"></span>
                     </a>
                 </div>
-                <div class="home-recruit__photo">
+                <div class="home-recruit__photo js-reveal js-reveal--image" data-motion-delay="0.15">
                     <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/recruit-staff.webp" width="640" height="680" alt="ヘルメットを着用し現場で働くスタッフ" loading="lazy" decoding="async">
                 </div>
             </div>

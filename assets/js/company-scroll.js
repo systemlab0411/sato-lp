@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', function() {
         return article.querySelector('.home-companies__main-image img');
     });
     if (!articles.length || sources.some(function(image) { return !image; })) return;
+    const mobile = window.matchMedia('(max-width: 1080px)');
 
     // 元の画像は1列表示に残し、2列表示では共通の画像枠へ同じ写真を表示します。
     const body = document.createElement('div');
@@ -30,8 +31,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function updateImage() {
         frame = null;
-        // ナビの現在位置と同じ判定位置で、次の会社の画像へ切り替えます。
-        const marker = window.innerHeight * 0.3;
+        if (mobile.matches) return;
+        // 会社名が画面中央に来る位置で、次の会社の画像へ切り替えます。
+        const marker = window.innerHeight * 0.5;
         let nextIndex = 0;
         articles.forEach(function(article, index) {
             if (article.getBoundingClientRect().top <= marker) nextIndex = index;
@@ -53,6 +55,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', scheduleUpdate);
     window.addEventListener('load', scheduleUpdate);
     window.addEventListener('pageshow', scheduleUpdate);
+    mobile.addEventListener('change', scheduleUpdate);
     if (typeof ResizeObserver === 'function') {
         const observer = new ResizeObserver(scheduleUpdate);
         observer.observe(list);

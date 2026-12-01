@@ -11,12 +11,12 @@ $footer_company_links = array(
 ?>
 
 <footer class="footer">
-    <div class="footer__inner cnt">
-        <a class="footer__logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="SATO GROUP トップページ">
+    <div class="footer__inner cnt js-reveal-group" data-motion-stagger="0.15">
+        <a class="footer__logo js-reveal" href="<?php echo esc_url(home_url('/')); ?>" aria-label="SATO GROUP トップページ">
             <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/footer-logo.svg" width="179" height="50" alt="SATO GROUP">
         </a>
         <div class="footer__content">
-            <div class="footer__main">
+            <div class="footer__main js-reveal">
                 <div class="footer__company">
                     <p class="footer__name">サトウ・ホールディングス株式会社</p>
                     <address class="footer__address">
@@ -33,9 +33,9 @@ $footer_company_links = array(
                 </nav>
             </div>
             <nav class="footer__companies" aria-label="グループ企業・関連事業">
-                <ul class="footer__company-list">
+                <ul class="footer__company-list js-reveal-group" data-motion-stagger="0.06">
                     <?php foreach ($footer_company_links as $footer_company) : ?>
-                        <li class="footer__company-item<?php if (!empty($footer_company['modifier'])) : ?> footer__company-item--<?php echo esc_attr($footer_company['modifier']); ?><?php endif; ?>"<?php if (!empty($footer_company['lang'])) : ?> lang="<?php echo esc_attr($footer_company['lang']); ?>"<?php endif; ?>>
+                        <li class="js-reveal footer__company-item<?php if (!empty($footer_company['modifier'])) : ?> footer__company-item--<?php echo esc_attr($footer_company['modifier']); ?><?php endif; ?>"<?php if (!empty($footer_company['lang'])) : ?> lang="<?php echo esc_attr($footer_company['lang']); ?>"<?php endif; ?>>
                             <a class="footer__company-link" href="<?php echo esc_url($footer_company['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($footer_company['name'] . '（別タブで開く）'); ?>">
                                 <span class="footer__company-label"><?php echo esc_html($footer_company['name']); ?></span>
                                 <span class="footer__external-icon"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/footer-external-link.svg" width="18" height="15" alt=""></span>
