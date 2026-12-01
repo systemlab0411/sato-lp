@@ -32,8 +32,8 @@ document.addEventListener('DOMContentLoaded', function() {
     function updateImage() {
         frame = null;
         if (mobile.matches) return;
-        // ナビの現在位置と同じ判定位置で、次の会社の画像へ切り替えます。
-        const marker = window.innerHeight * 0.3;
+        // 会社名が画面中央に来る位置で、次の会社の画像へ切り替えます。
+        const marker = window.innerHeight * 0.5;
         let nextIndex = 0;
         articles.forEach(function(article, index) {
             if (article.getBoundingClientRect().top <= marker) nextIndex = index;

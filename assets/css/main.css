@@ -2610,7 +2610,7 @@ img {
   inset: 0;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.3s ease, visibility 0s 0.3s;
+  transition: opacity 1.2s cubic-bezier(0.215, 0.61, 0.355, 1), visibility 0s 1.2s;
 }
 .home-companies__sticky-image--current {
   visibility: visible;

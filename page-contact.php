@@ -2,9 +2,9 @@
 <main class="main contact-page">
     <section class="u-page__header" aria-labelledby="contact-title">
         <div class="cnt">
-            <div class="u-page__header-inner">
-                <p class="ttl-en" lang="en">CONTACT</p>
-                <h1 class="ttl-ja" id="contact-title">お問い合わせ</h1>
+            <div class="u-page__header-inner js-reveal-group" data-motion-delay="0.2" data-motion-stagger="0.16">
+                <p class="ttl-en js-reveal" lang="en">CONTACT</p>
+                <h1 class="ttl-ja js-reveal" id="contact-title">お問い合わせ</h1>
             </div>
         </div>
     </section>
