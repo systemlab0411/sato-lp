@@ -55,6 +55,22 @@
 
 共通幅・ブレークポイント、SCSS構成、BEM・画像・ブランチの命名規則、表示確認の基準は [CODING_RULES.md](CODING_RULES.md) を参照してください。
 
+## アニメーションの共通クラス・設定方法
+
+この案件の共通クラス・設定方法は次のとおりです。
+
+| クラス・属性 | 用途 |
+| --- | --- |
+| `js-reveal` | 基本の出現アニメーション |
+| `js-reveal--image` | 写真用。`js-reveal` と併記 |
+| `js-reveal-group` | 時間差で表示するまとまり |
+| `js-reveal-group--intro` | 初回描画のちらつきを防ぐ対象。グループの基本クラスと併記 |
+| `js-reveal-group--reading-order` | 画面上の読む順に表示。グループの基本クラスと併記 |
+| `js-parallax` | スクロール連動の背景移動 |
+| `data-motion-delay` | 再生開始の追加遅延。単位は秒 |
+| `data-motion-stagger` | グループ内の再生開始間隔。単位は秒 |
+| `--parallax-distance` | パララックスの片側の移動量 |
+
 ## フォームのクラス名を反映する場合
 
 - 入力用は `contactform.html`、確認用は `contactform-confirm.html` を参照してください。今回の整理では旧クラスのCSS互換を残していません。
