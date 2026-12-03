@@ -2905,8 +2905,6 @@ img {
 }
 @media (max-width: 1080px) {
   .home-recruit__card {
-    flex-direction: column;
-    align-items: center;
     gap: 32px;
     min-height: 0;
     padding: 48px 40px;
@@ -2918,6 +2916,8 @@ img {
 }
 @media (max-width: 768px) {
   .home-recruit__card {
+    flex-direction: column;
+    align-items: center;
     gap: clamp(1.8461538462rem, min(0rem + 8.2051282051vw, 1.4841269841rem + 2.1164021164vw), 2.5rem);
     padding: clamp(1.8461538462rem, min(0rem + 8.2051282051vw, 1.4841269841rem + 2.1164021164vw), 2.5rem) clamp(1.1538461538rem, min(0rem + 5.1282051282vw, 0.9275793651rem + 1.3227513228vw), 1.5625rem);
   }
@@ -2952,10 +2952,10 @@ img {
 
 .home-recruit__copy {
   position: relative;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   width: clamp(21.421875rem, max(12.2239845059rem + 19.1373534338vw, 10.9558325812rem + 20.6227436823vw), 35.703125rem);
   max-width: 100%;
-  min-width: 0;
+  min-width: max-content;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2966,19 +2966,22 @@ img {
   .home-recruit__copy {
     align-items: center;
     gap: 32px;
-    width: 100%;
     padding-top: 0;
     text-align: center;
   }
 }
 @media (max-width: 768px) {
   .home-recruit__copy {
+    flex: 0 1 auto;
+    align-items: flex-start;
     gap: clamp(1.3846153846rem, min(0rem + 6.1538461538vw, 1.1130952381rem + 1.5873015873vw), 1.875rem);
+    width: 100%;
+    min-width: 0;
   }
 }
 
 .home-recruit__title {
-  width: 9.5em;
+  width: fit-content;
   max-width: 100%;
   min-height: 3.1441875em;
   margin: 0 0 0 3px;
@@ -2989,7 +2992,6 @@ img {
 }
 @media (max-width: 1080px) {
   .home-recruit__title {
-    width: auto;
     min-height: 0;
     margin-left: 0;
   }
@@ -3014,6 +3016,7 @@ img {
 @media (max-width: 768px) {
   .home-recruit__description {
     font-size: clamp(0.9230769231rem, min(0rem + 4.1025641026vw, 0.871031746rem + 0.5291005291vw), 1.125rem);
+    text-align: left;
   }
 }
 
@@ -3080,17 +3083,17 @@ img {
 
 .home-recruit__photo {
   position: relative;
-  flex: 0 0 320px;
-  height: 340px;
+  flex: 0 1 320px;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 320/340;
   overflow: hidden;
   border-radius: 10px 10px 10px 40px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 768px) {
   .home-recruit__photo {
     flex: 0 0 auto;
     width: min(100%, 320px);
-    height: auto;
-    aspect-ratio: 320/340;
   }
 }
 

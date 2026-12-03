@@ -4,23 +4,23 @@
     <section class="home-hero" aria-labelledby="hero-title">
         <?php
         $hero_images = array(
-            'hero-left.webp',
-            'hero-right.webp',
-            'hero-meeting.webp',
-            'hero-exterior-3.webp',
-            'hero-exterior-2.webp',
+            array('src' => 'hero-slide-01.webp', 'width' => 1400, 'height' => 1536),
+            array('src' => 'hero-slide-02.webp', 'width' => 1400, 'height' => 1536),
+            array('src' => 'hero-slide-03.webp', 'width' => 1368, 'height' => 1536),
+            array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536),
+            array('src' => 'hero-slide-05.webp', 'width' => 1368, 'height' => 1536),
         );
         ?>
-        <div class="home-hero__photos js-reveal js-reveal--image" aria-hidden="true">
+        <div class="home-hero__photos" aria-hidden="true">
             <div class="home-hero__track" id="hero-track" data-hero-speed="40">
                 <?php foreach ($hero_images as $hero_index => $hero_image) : ?>
                     <div class="home-hero__photo">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image); ?>" width="1368" height="1536" alt=""<?php if ($hero_index === 0) : ?> fetchpriority="high"<?php endif; ?> decoding="async">
+                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['src']); ?>" width="<?php echo esc_attr($hero_image['width']); ?>" height="<?php echo esc_attr($hero_image['height']); ?>" alt=""<?php if ($hero_index === 0) : ?> fetchpriority="high"<?php endif; ?> decoding="async">
                     </div>
                 <?php endforeach; ?>
             </div>
         </div>
-        <div class="home-hero__copy js-reveal-group js-reveal-group--intro" data-motion-delay="0.2" data-motion-stagger="0.2">
+        <div class="home-hero__copy js-reveal-group js-reveal-group--intro" data-motion-delay="1.2" data-motion-stagger="0.2">
             <h1 class="home-hero__title js-reveal" id="hero-title">人と街に夢を</h1>
             <p class="home-hero__lead js-reveal" lang="en">Dreams for people and cities</p>
         </div>
@@ -28,7 +28,7 @@
     </section>
     <section class="home-concept" aria-labelledby="concept-title">
         <div class="home-concept__background js-parallax" aria-hidden="true">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="1000" alt="" loading="lazy" decoding="async">
+            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="2000" alt="" loading="lazy" decoding="async">
         </div>
         <div class="home-concept__content cnt js-reveal-group js-reveal-group--reading-order" data-motion-stagger="0.35">
             <h2 class="home-concept__title js-reveal" data-motion-delay="0.35" id="concept-title">
@@ -123,16 +123,17 @@
             array(
                 'id' => 'company-holdings',
                 'name' => 'サトウ・ホールディングス株式会社',
-                'main_image' => array('src' => 'company-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => 'サトウ・ホールディングス株式会社の外観'),
+                'main_image' => array('src' => 'hero-left.webp', 'width' => 1366, 'height' => 1536, 'alt' => 'サトウ・ホールディングス株式会社の外観'),
                 'gallery' => array(
                     'worker' => array('src' => 'company-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '現場で働くスタッフ'),
                     'site' => array('src' => 'company-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施設の全景'),
                     'meeting' => array('src' => 'company-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '図面を使った打ち合わせ'),
                 ),
-                'heading' => 'グループのつながりを支え、次の成長へ。',
+                'heading' => 'グループのつながりを支え、<wbr>次の成長へ。',
                 'paragraphs' => array(
                     'SATO GROUPの持株会社として、グループ各社の経営支援や経営基盤の強化を担っています。それぞれの会社が持つ専門性や強みを活かしながら、事業の枠を越えた連携を促し、グループ全体の持続的な成長と新たな価値の創出を目指します。',
                 ),
+                'representative_title' => '代表取締役',
                 'representative' => '佐藤 宣義',
                 'postal_code' => '709-4316',
                 'address' => '岡山県勝田郡勝央町勝間田225番地27',
@@ -141,21 +142,22 @@
             array(
                 'id' => 'company-sato',
                 'name' => '佐藤建設株式会社',
-                'main_image' => array('src' => 'hero-left.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤建設株式会社の紹介用仮画像'),
+                'main_image' => array('src' => 'company-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤建設株式会社の紹介用仮画像'),
                 'gallery' => array(
                     'worker' => array('src' => 'company-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '現場で働くスタッフ'),
                     'site' => array('src' => 'company-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施設の全景'),
                     'meeting' => array('src' => 'company-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '図面を使った打ち合わせ'),
                 ),
-                'heading' => '建設から、その先の街づくりまで。',
+                'heading' => '建設から、<wbr>その先の街づくりまで。',
                 'paragraphs' => array(
                     '創業以来、岡山に根ざし、建築・土木を中心に地域の街づくりに携わってきたSATO GROUPの中核企業です。',
                     '公共施設や商業施設、医療・福祉施設などの建築、道路や河川をはじめとする土木工事に加え、住宅、設計デザイン、不動産など、暮らしに関わる幅広い領域の事業を展開。',
                     '近年では、カフェや人が集う場の企画・運営など、建物をつくるだけではない新しい街の価値づくりにも取り組んでいます。地域で暮らす人の声に向き合いながら、岡山のこれからに必要な場所や仕組みをつくり続けています。',
                 ),
+                'representative_title' => '代表取締役',
                 'representative' => '佐藤 公泰',
                 'postal_code' => '709-4316',
-                'address' => '岡山県勝田郡勝央町勝間田225番地27',
+                'address' => '岡山県勝田郡勝央町勝間田225番地の5',
                 'business' => '建築工事、土木工事、住宅、舗装工事、不動産、一級建築士設計事務所、飲食事業 ほか',
                 'capital' => '7,000',
                 'url' => 'https://satoukensetsu.co.jp/',
@@ -166,11 +168,12 @@
                 'main_image' => array('src' => 'hero-right.webp', 'width' => 1368, 'height' => 1536, 'alt' => '株式会社佐藤砕石の紹介用仮画像'),
                 'gallery' => $home_company_placeholder_gallery,
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
-                'heading' => '街づくりに欠かせない資源を、安定して届ける。',
+                'heading' => '街づくりに欠かせない資源を、<wbr>安定して届ける。',
                 'paragraphs' => array(
                     '道路や橋梁、建物など、社会インフラをつくるうえで欠かすことのできない砕石製品の製造・販売を行っています。',
                     '自然の恵みである岩石を用途に応じて加工し、高品質な建設資材として安定供給するとともに、再生材の製造や建設発生土・産業廃棄物の受け入れにも対応。環境保全や安全性に配慮しながら、資源を有効に活用し、街づくりの足元を支えています。',
                 ),
+                'representative_title' => '代表取締役',
                 'representative' => '佐藤 宣義',
                 'postal_code' => '709-4316',
                 'address' => '岡山県勝田郡勝央町勝間田225番地27',
@@ -184,11 +187,12 @@
                 'main_image' => array('src' => 'hero-meeting.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤砕石販売株式会社の紹介用仮画像'),
                 'gallery' => $home_company_placeholder_gallery,
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
-                'heading' => '資源を届け、循環する街づくりを支える。',
+                'heading' => '資源を届け、<wbr>循環する街づくりを支える。',
                 'paragraphs' => array(
                     '佐藤砕石で製造された石材の販売・運搬をはじめ、重機・建設機械の運搬（回送）などを担っています。',
                     '特に再生砕石の取り扱いに力を入れ、限りある資源を有効に活用することで、循環型社会の形成に貢献。資材の供給という立場から、地域の街づくりと持続可能な社会を支えています。 ',
                 ),
+                'representative_title' => '代表取締役',
                 'representative' => '水嶋 哲也',
                 'postal_code' => '707-0004',
                 'address' => '岡山県美作市入田247番地1',
@@ -197,32 +201,42 @@
             array(
                 'id' => 'company-takei',
                 'name' => '株式会社タケイ',
-                'main_image' => array('src' => 'hero-exterior-3.webp', 'width' => 1368, 'height' => 1536, 'alt' => '株式会社タケイの紹介用仮画像'),
-                'gallery' => $home_company_placeholder_gallery,
+                'main_image' => array('src' => 'company-takei-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => '株式会社タケイの外観'),
+                'gallery' => array(
+                    'worker' => array('src' => 'company-takei-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '住宅のリビング'),
+                    'site' => array('src' => 'company-takei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施工した施設の全景'),
+                    'meeting' => array('src' => 'company-takei-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '施工した住宅の外観'),
+                ),
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
-                'heading' => '安心できる住環境を、これからの暮らしへ。',
+                'heading' => '安心できる住環境を、<wbr>これからの暮らしへ。',
                 'paragraphs' => array(
                     '1984年の創業以来、岡山県を中心に総合建設業として歩んできた株式会社タケイ。公共施設をはじめとする建築工事から、住宅の新築・リフォームまで幅広く手がけています。',
                     '住宅事業では、高気密・高断熱などの性能と自然素材を活かした住まいづくりを通じて、家族が安心して健やかに暮らせる住環境を提案。地域に根ざした建築会社として、建物と暮らしの両面から、人々の毎日を支えています。',
                 ),
-                'representative' => '佐藤公泰',
+                'representative_title' => '代表取締役',
+                'representative' => '佐藤 公泰',
                 'postal_code' => '700-0954',
                 'address' => '岡山県岡山市南区米倉123-7',
                 'business' => '総合建築業',
                 'capital' => '7,000',
-                'url' => 'https://www.k-takei.co.jp/',
+                'url' => 'https://k-takei.co.jp/',
             ),
             array(
                 'id' => 'company-sanei',
                 'name' => '三栄工業株式会社',
-                'main_image' => array('src' => 'hero-exterior-2.webp', 'width' => 1368, 'height' => 1536, 'alt' => '三栄工業株式会社の紹介用仮画像'),
-                'gallery' => $home_company_placeholder_gallery,
+                'main_image' => array('src' => 'company-sanei-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => '三栄工業株式会社の外観'),
+                'gallery' => array(
+                    'worker' => array('src' => 'company-sanei-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '三栄工業株式会社の看板'),
+                    'site' => array('src' => 'company-sanei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '三栄工業株式会社のオフィス'),
+                    'meeting' => array('src' => 'company-sanei-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '設備工事に取り組むスタッフ'),
+                ),
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
-                'heading' => '建物の快適さと安心を、見えないところから支える。',
+                'heading' => '建物の快適さと安心を、<wbr>見えないところから支える。',
                 'paragraphs' => array(
                     '岡山県南部を中心に、空調設備、給排水衛生設備、消防設備など、建物に欠かせない各種設備工事を手がけています。',
                     '人が快適に過ごすための空気や水、安全を守る設備など、完成後には見えにくい部分にこそ、長年培ってきた専門技術を発揮。新築工事だけでなく、修繕や改修にも対応し、建物を長く安心して使い続けるための環境づくりを支えています。',
                 ),
+                'representative_title' => '代表取締役',
                 'representative' => '藤原 由祥',
                 'postal_code' => '701-0203',
                 'address' => '岡山県岡山市南区古新田412-1',
@@ -233,14 +247,17 @@
             array(
                 'id' => 'company-fuyoukai',
                 'name' => '社会福祉法人藤暢会',
+                'name_label' => '法人名',
+                'address_label' => '所在地',
                 'main_image' => array('src' => 'recruit-staff.webp', 'width' => 640, 'height' => 680, 'alt' => '社会福祉法人藤暢会の紹介用仮画像'),
                 'gallery' => $home_company_placeholder_gallery,
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
-                'heading' => '地域に寄り添い、人の暮らしを支える。',
+                'heading' => '地域に寄り添い、<wbr>人の暮らしを支える。',
                 'paragraphs' => array(
                     '岡山県勝央町を拠点に、特別養護老人ホーム「あかり」や短期入所生活介護を運営するほか、診療所や保育施設の受託運営など、福祉・医療・保育に関わる事業を展開しています。',
                     '一人ひとりの意思や暮らしを大切にしながら、地域や家庭とのつながりを重視した支援を実践。子どもから高齢者まで、地域で暮らす人が安心して生活できる環境づくりを通じて、SATO GROUPの「人を支える」領域を担っています。',
                 ),
+                'representative_title' => '',
                 'representative' => '佐藤 宣義',
                 'postal_code' => '709-4313',
                 'address' => '岡山県勝田郡勝央町小矢田653-1',
@@ -262,7 +279,7 @@
                                 <?php if (!empty($home_company['heading']) || !empty($home_company['paragraphs'])) : ?>
                                     <div class="home-companies__summary">
                                         <?php if (!empty($home_company['heading'])) : ?>
-                                            <h4 class="home-companies__summary-heading"><?php echo esc_html($home_company['heading']); ?></h4>
+                                            <h4 class="home-companies__summary-heading"><?php echo wp_kses($home_company['heading'], array('wbr' => array())); ?></h4>
                                         <?php endif; ?>
                                         <?php if (!empty($home_company['paragraphs'])) : ?>
                                             <div class="home-companies__summary-text">
@@ -275,18 +292,23 @@
                                 <?php endif; ?>
                                 <dl class="home-companies__overview">
                                     <div class="home-companies__overview-row">
-                                        <dt>商号</dt>
+                                        <dt><?php echo esc_html($home_company['name_label'] ?? '商号'); ?></dt>
                                         <dd><?php echo esc_html($home_company['name']); ?></dd>
                                     </div>
                                     <?php if (!empty($home_company['representative'])) : ?>
                                         <div class="home-companies__overview-row">
                                             <dt>代表者</dt>
-                                            <dd class="home-companies__representative"><span>代表取締役</span><span><?php echo esc_html($home_company['representative']); ?></span></dd>
+                                            <dd class="home-companies__representative">
+                                                <?php if (!empty($home_company['representative_title'])) : ?>
+                                                    <span><?php echo esc_html($home_company['representative_title']); ?></span>
+                                                <?php endif; ?>
+                                                <span><?php echo esc_html($home_company['representative']); ?></span>
+                                            </dd>
                                         </div>
                                     <?php endif; ?>
                                     <?php if (!empty($home_company['address'])) : ?>
                                         <div class="home-companies__overview-row">
-                                            <dt>本社</dt>
+                                            <dt><?php echo esc_html($home_company['address_label'] ?? '本社'); ?></dt>
                                             <dd><?php if (!empty($home_company['postal_code'])) : ?>〒<span class="home-companies__latin"><?php echo esc_html($home_company['postal_code']); ?></span> <?php endif; ?><?php echo esc_html($home_company['address']); ?></dd>
                                         </div>
                                     <?php endif; ?>
@@ -329,7 +351,7 @@
                 <p class="home-recruit__decoration" lang="en" aria-hidden="true">RECRUIT</p>
                 <div class="home-recruit__copy js-reveal-group" data-motion-stagger="0.18">
                     <div class="home-recruit__message js-reveal">
-                        <h2 class="home-recruit__title" id="recruit-title">岡山のこれからを、<br>一緒に作りませんか</h2>
+                        <h2 class="home-recruit__title" id="recruit-title">岡山のこれからを、<br>一緒につくりませんか</h2>
                         <p class="home-recruit__description">佐藤建設の採用情報はこちらからご覧いただけます。</p>
                     </div>
                     <a class="home-recruit__link js-reveal" href="<?php echo esc_url('https://satoukensetsu-recruit.jp/'); ?>" target="_blank" rel="noopener noreferrer" aria-label="佐藤建設の採用サイト（別タブで開く）">

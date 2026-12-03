@@ -1022,8 +1022,6 @@
   }
 
   @include note {
-    flex-direction: column;
-    align-items: center;
     gap: 32px;
     min-height: 0;
     padding: 48px 40px;
@@ -1033,6 +1031,8 @@
     }
   }
   @include sp {
+    flex-direction: column;
+    align-items: center;
     gap: sp-space-size(32px);
     padding: sp-space-size(32px) sp-space-size(20px);
   }
@@ -1065,10 +1065,11 @@
 
 .home-recruit__copy {
   position: relative;
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   width: fluid-pc(342.75px, 457px, 571.25px);
   max-width: 100%;
-  min-width: 0;
+  // 横並びでは文章の幅を確保し、不足分は写真側で縮めます。
+  min-width: max-content;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1078,17 +1079,20 @@
   @include note {
     align-items: center;
     gap: 32px;
-    width: 100%;
     padding-top: 0;
     text-align: center;
   }
   @include sp {
+    flex: 0 1 auto;
+    align-items: flex-start;
     gap: sp-space-size(24px);
+    width: 100%;
+    min-width: 0;
   }
 }
 
 .home-recruit__title {
-  width: 9.5em;
+  width: fit-content;
   max-width: 100%;
   min-height: 3.1441875em;
   margin: 0 0 0 3px;
@@ -1098,7 +1102,6 @@
   text-align: center;
 
   @include note {
-    width: auto;
     min-height: 0;
     margin-left: 0;
   }
@@ -1118,6 +1121,7 @@
   }
   @include sp {
     font-size: sp-body-size(16px);
+    text-align: left;
   }
 }
 
@@ -1183,16 +1187,16 @@
 
 .home-recruit__photo {
   position: relative;
-  flex: 0 0 320px;
-  height: 340px;
+  flex: 0 1 320px;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 320 / 340;
   overflow: hidden;
   border-radius: 10px 10px 10px 40px;
 
-  @include note {
+  @include sp {
     flex: 0 0 auto;
     width: min(100%, 320px);
-    height: auto;
-    aspect-ratio: 320 / 340;
   }
 }
 
