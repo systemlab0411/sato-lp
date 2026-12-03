@@ -4,18 +4,21 @@
     <section class="home-hero" aria-labelledby="hero-title">
         <?php
         $hero_images = array(
-            array('src' => 'hero-slide-01.webp', 'width' => 1400, 'height' => 1536),
-            array('src' => 'hero-slide-02.webp', 'width' => 1400, 'height' => 1536),
-            array('src' => 'hero-slide-03.webp', 'width' => 1368, 'height' => 1536),
-            array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536),
-            array('src' => 'hero-slide-05.webp', 'width' => 1368, 'height' => 1536),
+            array('src' => 'hero-slide-01.webp', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-01-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-02.webp', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-02-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-03.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-03-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-04-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-05.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-05-sp.webp', 'width' => 900, 'height' => 2160)),
         );
         ?>
         <div class="home-hero__photos" aria-hidden="true">
             <div class="home-hero__track" id="hero-track" data-hero-speed="40">
                 <?php foreach ($hero_images as $hero_index => $hero_image) : ?>
                     <div class="home-hero__photo">
-                        <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['src']); ?>" width="<?php echo esc_attr($hero_image['width']); ?>" height="<?php echo esc_attr($hero_image['height']); ?>" alt=""<?php if ($hero_index === 0) : ?> fetchpriority="high"<?php endif; ?> decoding="async">
+                        <picture>
+                            <source media="(max-width: 1080px)" srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['sp']['src']); ?>" width="<?php echo esc_attr($hero_image['sp']['width']); ?>" height="<?php echo esc_attr($hero_image['sp']['height']); ?>">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['src']); ?>" width="<?php echo esc_attr($hero_image['width']); ?>" height="<?php echo esc_attr($hero_image['height']); ?>" alt=""<?php if ($hero_index === 0) : ?> fetchpriority="high"<?php endif; ?> decoding="async">
+                        </picture>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -26,26 +29,31 @@
         </div>
         <button class="home-hero__toggle" type="button" aria-controls="hero-track" hidden>スライドショーを停止</button>
     </section>
-    <section class="home-concept" aria-labelledby="concept-title">
-        <div class="home-concept__background js-parallax" aria-hidden="true">
-            <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="2000" alt="" loading="lazy" decoding="async">
-        </div>
-        <div class="home-concept__content cnt js-reveal-group js-reveal-group--reading-order" data-motion-stagger="0.35">
-            <h2 class="home-concept__title js-reveal" data-motion-delay="0.35" id="concept-title">
-                <span class="home-concept__vertical">岡山を、</span>
-                <span class="home-concept__vertical">もっとステキに。</span>
-            </h2>
-            <div class="home-concept__body">
-                <p class="home-concept__statement">
-                    <span class="home-concept__vertical js-reveal">建物をつくる。</span>
-                    <span class="home-concept__vertical js-reveal">道をつくる。</span>
-                    <span class="home-concept__vertical js-reveal">暮らしをつくる。</span>
-                    <span class="home-concept__vertical js-reveal">人を支える。</span>
-                </p>
-                <p class="home-concept__closing">
-                    <span class="home-concept__vertical js-reveal">人と街のよりよい</span>
-                    <span class="home-concept__vertical js-reveal">未来のために。</span>
-                </p>
+    <section class="home-concept js-concept" aria-labelledby="concept-title">
+        <div class="home-concept__stage js-concept-stage">
+            <div class="home-concept__background js-parallax" aria-hidden="true">
+                <picture>
+                    <source media="(max-width: 768px)" srcset="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background-sp.webp" width="900" height="2000">
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="2000" alt="" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <div class="home-concept__content cnt js-reveal-group js-reveal-group--reading-order" data-motion-stagger="0.35">
+                <h2 class="home-concept__title js-reveal js-concept-panel" data-concept-step="title" data-motion-delay="0.35" id="concept-title">
+                    <span class="home-concept__vertical">岡山を、</span>
+                    <span class="home-concept__vertical">もっとステキに。</span>
+                </h2>
+                <div class="home-concept__body">
+                    <p class="home-concept__statement js-concept-panel" data-concept-step="statement">
+                        <span class="home-concept__vertical js-reveal">建物をつくる。</span>
+                        <span class="home-concept__vertical js-reveal">道をつくる。</span>
+                        <span class="home-concept__vertical js-reveal">暮らしをつくる。</span>
+                        <span class="home-concept__vertical js-reveal">人を支える。</span>
+                    </p>
+                    <p class="home-concept__closing js-concept-panel" data-concept-step="closing">
+                        <span class="home-concept__vertical js-reveal">人と街のよりよい</span>
+                        <span class="home-concept__vertical js-reveal">未来のために。</span>
+                    </p>
+                </div>
             </div>
         </div>
     </section>
@@ -77,15 +85,15 @@
                     <div class="home-synergy__diagram">
                         <img class="home-synergy__hub" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-hub.svg" width="277" height="320" alt="" loading="lazy">
                         <img class="home-synergy__logo" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-logo.svg" width="143" height="120" alt="SATO GROUP" loading="lazy">
-                        <ul class="home-synergy__domains js-reveal-group" data-motion-stagger="0.1" data-motion-delay="0.15">
+                        <ul class="home-synergy__domains js-reveal-group" data-motion-stagger="0.2" data-motion-start="80">
                             <li class="home-synergy__domain home-synergy__domain--construction js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-construction.svg" width="138" height="138" alt="" loading="lazy"><span>建設</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--housing js-reveal">
-                                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-housing.svg" width="138" height="138" alt="" loading="lazy"><span>住宅</span>
-                            </li>
                             <li class="home-synergy__domain home-synergy__domain--infrastructure js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-infrastructure.svg" width="138" height="138" alt="" loading="lazy"><span>土木<br>インフラ</span>
+                            </li>
+                            <li class="home-synergy__domain home-synergy__domain--materials js-reveal">
+                                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-materials.svg" width="138" height="138" alt="" loading="lazy"><span>資材<br>砕石</span>
                             </li>
                             <li class="home-synergy__domain home-synergy__domain--welfare js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-welfare.svg" width="138" height="138" alt="" loading="lazy"><span>福祉<br>地域づくり</span>
@@ -93,8 +101,8 @@
                             <li class="home-synergy__domain home-synergy__domain--equipment js-reveal">
                                 <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-equipment.svg" width="138" height="138" alt="" loading="lazy"><span>設備工事<br>技術</span>
                             </li>
-                            <li class="home-synergy__domain home-synergy__domain--materials js-reveal">
-                                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-materials.svg" width="138" height="138" alt="" loading="lazy"><span>資材<br>砕石</span>
+                            <li class="home-synergy__domain home-synergy__domain--housing js-reveal">
+                                <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/synergy-housing.svg" width="138" height="138" alt="" loading="lazy"><span>住宅</span>
                             </li>
                         </ul>
                     </div>
@@ -123,11 +131,13 @@
             array(
                 'id' => 'company-holdings',
                 'name' => 'サトウ・ホールディングス株式会社',
-                'main_image' => array('src' => 'hero-left.webp', 'width' => 1366, 'height' => 1536, 'alt' => 'サトウ・ホールディングス株式会社の外観'),
+                'main_image' => array('src' => 'company-holdings-main.webp', 'width' => 653, 'height' => 735, 'alt' => 'サトウ・ホールディングス株式会社の本社外観'),
+                'main_image_sp' => array('src' => 'company-holdings-main-sp.webp', 'width' => 980, 'height' => 735),
+                'main_image_tablet' => array('src' => 'company-holdings-main-tablet.webp', 'width' => 1102, 'height' => 619),
                 'gallery' => array(
-                    'worker' => array('src' => 'company-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '現場で働くスタッフ'),
-                    'site' => array('src' => 'company-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施設の全景'),
-                    'meeting' => array('src' => 'company-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '図面を使った打ち合わせ'),
+                    'worker' => array('src' => 'company-holdings-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '資料を使った打ち合わせ'),
+                    'site' => array('src' => 'company-holdings-site.webp', 'width' => 560, 'height' => 560, 'alt' => 'パソコンで業務に取り組むスタッフ'),
+                    'meeting' => array('src' => 'company-holdings-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => 'タブレットを用いた経営データの確認'),
                 ),
                 'heading' => 'グループのつながりを支え、<wbr>次の成長へ。',
                 'paragraphs' => array(
@@ -142,11 +152,13 @@
             array(
                 'id' => 'company-sato',
                 'name' => '佐藤建設株式会社',
-                'main_image' => array('src' => 'company-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤建設株式会社の紹介用仮画像'),
+                'main_image' => array('src' => 'company-sato-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤建設株式会社の紹介用仮画像'),
+                'main_image_sp' => array('src' => 'company-sato-main-sp.webp', 'width' => 1600, 'height' => 1200),
+                'main_image_tablet' => array('src' => 'company-sato-main-tablet.webp', 'width' => 2160, 'height' => 1215),
                 'gallery' => array(
                     'worker' => array('src' => 'company-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '現場で働くスタッフ'),
                     'site' => array('src' => 'company-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施設の全景'),
-                    'meeting' => array('src' => 'company-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '図面を使った打ち合わせ'),
+                    'meeting' => array('src' => 'company-sato-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => 'カフェで接客するスタッフ'),
                 ),
                 'heading' => '建設から、<wbr>その先の街づくりまで。',
                 'paragraphs' => array(
@@ -165,7 +177,9 @@
             array(
                 'id' => 'company-saiseki',
                 'name' => '株式会社佐藤砕石',
-                'main_image' => array('src' => 'hero-right.webp', 'width' => 1368, 'height' => 1536, 'alt' => '株式会社佐藤砕石の紹介用仮画像'),
+                'main_image' => array('src' => 'company-holdings-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '株式会社佐藤砕石の紹介用仮画像'),
+                'main_image_sp' => array('src' => 'company-saiseki-main-sp.webp', 'width' => 1600, 'height' => 1200),
+                'main_image_tablet' => array('src' => 'company-saiseki-main-tablet.webp', 'width' => 2160, 'height' => 1215),
                 'gallery' => $home_company_placeholder_gallery,
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '街づくりに欠かせない資源を、<wbr>安定して届ける。',
@@ -184,7 +198,9 @@
             array(
                 'id' => 'company-saiseki-sales',
                 'name' => '佐藤砕石販売株式会社',
-                'main_image' => array('src' => 'hero-meeting.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤砕石販売株式会社の紹介用仮画像'),
+                'main_image' => array('src' => 'company-holdings-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤砕石販売株式会社の紹介用仮画像'),
+                'main_image_sp' => array('src' => 'company-saiseki-sales-main-sp.webp', 'width' => 1368, 'height' => 1026),
+                'main_image_tablet' => array('src' => 'company-saiseki-sales-main-tablet.webp', 'width' => 1360, 'height' => 765),
                 'gallery' => $home_company_placeholder_gallery,
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '資源を届け、<wbr>循環する街づくりを支える。',
@@ -202,6 +218,8 @@
                 'id' => 'company-takei',
                 'name' => '株式会社タケイ',
                 'main_image' => array('src' => 'company-takei-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => '株式会社タケイの外観'),
+                'main_image_sp' => array('src' => 'company-takei-main-sp.webp', 'width' => 1600, 'height' => 1200),
+                'main_image_tablet' => array('src' => 'company-takei-main-tablet.webp', 'width' => 1792, 'height' => 1008),
                 'gallery' => array(
                     'worker' => array('src' => 'company-takei-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '住宅のリビング'),
                     'site' => array('src' => 'company-takei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施工した施設の全景'),
@@ -225,6 +243,8 @@
                 'id' => 'company-sanei',
                 'name' => '三栄工業株式会社',
                 'main_image' => array('src' => 'company-sanei-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => '三栄工業株式会社の外観'),
+                'main_image_sp' => array('src' => 'company-sanei-main-sp.webp', 'width' => 1600, 'height' => 1200),
+                'main_image_tablet' => array('src' => 'company-sanei-main-tablet.webp', 'width' => 2160, 'height' => 1215),
                 'gallery' => array(
                     'worker' => array('src' => 'company-sanei-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '三栄工業株式会社の看板'),
                     'site' => array('src' => 'company-sanei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '三栄工業株式会社のオフィス'),
@@ -249,7 +269,9 @@
                 'name' => '社会福祉法人藤暢会',
                 'name_label' => '法人名',
                 'address_label' => '所在地',
-                'main_image' => array('src' => 'recruit-staff.webp', 'width' => 640, 'height' => 680, 'alt' => '社会福祉法人藤暢会の紹介用仮画像'),
+                'main_image' => array('src' => 'company-holdings-main.webp', 'width' => 640, 'height' => 680, 'alt' => '社会福祉法人藤暢会の紹介用仮画像'),
+                'main_image_sp' => array('src' => 'company-fuyoukai-main-sp.webp', 'width' => 1600, 'height' => 1200),
+                'main_image_tablet' => array('src' => 'company-fuyoukai-main-tablet.webp', 'width' => 2160, 'height' => 1215),
                 'gallery' => $home_company_placeholder_gallery,
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '地域に寄り添い、<wbr>人の暮らしを支える。',
@@ -271,11 +293,15 @@
                 <li class="home-companies__item">
                     <article class="home-companies__article" id="<?php echo esc_attr($home_company['id']); ?>" aria-labelledby="<?php echo esc_attr($home_company['id'] . '-title'); ?>">
                         <div class="home-companies__main-image js-reveal js-reveal--image">
-                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $home_company['main_image']['src']); ?>" width="<?php echo esc_attr($home_company['main_image']['width']); ?>" height="<?php echo esc_attr($home_company['main_image']['height']); ?>" alt="<?php echo esc_attr($home_company['main_image']['alt']); ?>" loading="lazy" decoding="async">
+                            <picture>
+                                <source media="(max-width: 768px)" srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $home_company['main_image_sp']['src']); ?>" width="<?php echo esc_attr($home_company['main_image_sp']['width']); ?>" height="<?php echo esc_attr($home_company['main_image_sp']['height']); ?>">
+                                <source media="(max-width: 1080px)" srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $home_company['main_image_tablet']['src']); ?>" width="<?php echo esc_attr($home_company['main_image_tablet']['width']); ?>" height="<?php echo esc_attr($home_company['main_image_tablet']['height']); ?>">
+                                <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $home_company['main_image']['src']); ?>" width="<?php echo esc_attr($home_company['main_image']['width']); ?>" height="<?php echo esc_attr($home_company['main_image']['height']); ?>" alt="<?php echo esc_attr($home_company['main_image']['alt']); ?>" loading="lazy" decoding="async">
+                            </picture>
                         </div>
                         <div class="home-companies__details">
                             <div class="home-companies__profile">
-                                <h3 class="home-companies__name js-reveal" id="<?php echo esc_attr($home_company['id'] . '-title'); ?>"><?php echo esc_html($home_company['name']); ?></h3>
+                                <h3 class="home-companies__name" id="<?php echo esc_attr($home_company['id'] . '-title'); ?>"><?php echo esc_html($home_company['name']); ?></h3>
                                 <?php if (!empty($home_company['heading']) || !empty($home_company['paragraphs'])) : ?>
                                     <div class="home-companies__summary">
                                         <?php if (!empty($home_company['heading'])) : ?>
@@ -327,7 +353,12 @@
                                     <?php if (!empty($home_company['url'])) : ?>
                                         <div class="home-companies__overview-row home-companies__latin">
                                             <dt lang="en">HP</dt>
-                                            <dd><a href="<?php echo esc_url($home_company['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($home_company['name'] . 'の公式サイト（別タブで開く）'); ?>"><?php echo esc_html($home_company['url']); ?></a></dd>
+                                            <dd>
+                                                <a class="home-companies__website" href="<?php echo esc_url($home_company['url']); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr($home_company['name'] . 'の公式サイト（別タブで開く）'); ?>">
+                                                    <span><?php echo esc_html($home_company['url']); ?></span>
+                                                    <span class="external-icon" aria-hidden="true"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/footer-external-link.svg" width="18" height="15" alt=""></span>
+                                                </a>
+                                            </dd>
                                         </div>
                                     <?php endif; ?>
                                 </dl>
@@ -360,7 +391,10 @@
                     </a>
                 </div>
                 <div class="home-recruit__photo js-reveal js-reveal--image" data-motion-delay="0.15">
-                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/recruit-staff.webp" width="640" height="680" alt="ヘルメットを着用し現場で働くスタッフ" loading="lazy" decoding="async">
+                    <picture>
+                        <source media="(max-width: 768px)" srcset="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/recruit-staff-sp.webp" width="1400" height="900">
+                        <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/recruit-staff.webp" width="640" height="680" alt="ヘルメットを着用し現場で働くスタッフ" loading="lazy" decoding="async">
+                    </picture>
                 </div>
             </div>
         </div>

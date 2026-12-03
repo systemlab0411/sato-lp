@@ -1,0 +1,22 @@
+// 文字分割は実行中だけ使用し、完了・画面条件の切り替え時に元の文章へ戻します。
+.js-reveal__text {
+  min-width: 0;
+}
+
+.js-reveal__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.js-reveal__char {
+  display: inline-block;
+}
+
+.js-reveal__reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,6 +1,7 @@
 @use "../base/_global.scss" as *;
 
 .footer {
+  --content-width: #{$content-width-base};
   --footer-edge: max(20px, calc((100vw - var(--content-width)) / 2 + 20px));
   position: relative;
   z-index: 110;
@@ -29,10 +30,22 @@
   padding-top: space-size(50px);
   padding-bottom: space-size(88px);
   @include note {
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 32px;
+  }
+  @include sp {
     grid-template-columns: 1fr;
     gap: 32px;
     padding-top: 40px;
     padding-bottom: 48px;
+  }
+}
+
+.footer__content {
+  @include sp {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
   }
 }
 
@@ -46,6 +59,9 @@
         height: 50px;
         object-fit: contain;
     }
+  @include sp {
+    justify-self: center;
+  }
 }
 
 .footer__main {
@@ -65,16 +81,12 @@
     background-color: var(--main-color);
     content: '';
   }
-  @include note {
-    min-height: 0;
-    gap: 32px;
-    padding-bottom: 32px;
-    &::after {
-      right: 0;
-    }
-  }
   @include sp {
-    flex-direction: column;
+    // 会社情報・企業リンク・ページリンクを、DOMを変えずに縦に並べます。
+    display: contents;
+    &::after {
+      display: none;
+    }
   }
 }
 
@@ -82,12 +94,15 @@
   font-size: 1rem;
   line-height: 1;
   letter-spacing: .06em;
+  @include sp {
+    text-align: center;
+  }
 }
 
 .footer__name {
     font-weight: 700;
     line-height: 1;
-  @include note {
+  @include sp {
     line-height: 1.6;
   }
 }
@@ -101,8 +116,11 @@
     line-height: 1;
     overflow-wrap: anywhere;
   }
-  @include note {
+  @include sp {
     margin-top: 16px;
+    .sp-block {
+      display: block;
+    }
     p {
       line-height: 1.8;
     }
@@ -131,7 +149,9 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: .06em;
-  @include note {
+  @include sp {
+    order: 2;
+    align-items: center;
     gap: 8px;
     a {
       display: flex;
@@ -144,8 +164,19 @@
 
 .footer__companies {
   padding-top: space-size(50px);
-  @include note {
-    padding-top: 24px;
+  @include sp {
+    position: relative;
+    order: 1;
+    padding-top: 32px;
+    &::before {
+      position: absolute;
+      top: 0;
+      right: calc(-1 * var(--content-padding));
+      left: calc(-1 * var(--content-padding));
+      height: 1px;
+      background-color: var(--main-color);
+      content: '';
+    }
   }
 }
 
@@ -159,19 +190,12 @@
   width: 100%;
   // 3列分の間隔が広がっても、リンクを収める幅を維持します。
   max-width: calc(650px + (var(--company-column-gap) - 40px) * 2);
-  @include note {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 24px;
-    max-width: none;
-  }
   @include sp {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 16px;
-  }
-  @include sp-ss {
-    grid-template-columns: 1fr;
-    row-gap: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    max-width: none;
   }
 }
 
@@ -186,7 +210,7 @@
   &--min-width {
     min-width: 175px;
   }
-  @include note {
+  @include sp {
     min-width: 0;
     font-size: 0.875rem;
   }
@@ -219,7 +243,7 @@
   &:focus-visible {
     --external-icon-filter: grayscale(1) brightness(.65) contrast(1000%);
   }
-  @include note {
+  @include sp {
     align-items: center;
     min-height: 44px;
     line-height: 1.6;
@@ -242,30 +266,11 @@
   overflow-wrap: anywhere;
 }
 
-.footer__external-icon {
-    position: relative;
-    flex: 0 0 18px;
-    width: 18px;
-    height: 15px;
-
-    img {
-        position: absolute;
-        top: 0;
-        left: -.5px;
-        width: 18.5px;
-        height: 15.5px;
-        object-fit: contain;
-        // SVGの白い塗りを維持し、緑の線だけを黒に変えます。
-        filter: var(--external-icon-filter, none);
-        transition: filter .3s;
-    }
-}
-
 .footer__bottom {
   padding: space-size(28px) space-size(40px) space-size(28px) 0;
   background: url('../images/footer-divider.svg') repeat-x left top;
   text-align: center;
-  @include note {
+  @include sp {
     padding: 24px var(--content-padding);
   }
 }
@@ -279,7 +284,7 @@
   small {
     font-size: inherit;
   }
-  @include note {
+  @include sp {
     font-size: 0.75rem;
     line-height: 1.8;
   }

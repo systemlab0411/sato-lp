@@ -14,7 +14,7 @@
             intro.skipped = !ready;
             if (!ready) {
                 // 初期化途中で失敗した場合も、コピーを非表示のまま残しません。
-                document.querySelectorAll('.js-reveal-group--intro .js-reveal').forEach(function(target) {
+                document.querySelectorAll('.js-reveal-group--intro .js-reveal, .js-reveal-group--intro .js-reveal__char').forEach(function(target) {
                     ['opacity', 'transform', 'filter'].forEach(function(property) {
                         target.style.removeProperty(property);
                     });
