@@ -89,7 +89,7 @@
 }
 
 .home-hero__title {
-  font-size: heading-size(80px);
+  font-size: fluid-pc(60px, 80px, 88px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -105,7 +105,7 @@
 
 .home-hero__lead {
   margin: space-size(37px) 0 0;
-  font-size: heading-size(33px);
+  font-size: fluid-pc(24.75px, 33px, 36.3px);
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.07em;

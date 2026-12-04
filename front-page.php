@@ -23,7 +23,7 @@
                 <?php endforeach; ?>
             </div>
         </div>
-        <div class="home-hero__copy js-reveal-group js-reveal-group--intro" data-motion-delay="1.2" data-motion-stagger="0.2">
+        <div class="home-hero__copy js-reveal-group js-reveal-group--intro" data-motion-delay="0.3" data-motion-stagger="0.2">
             <h1 class="home-hero__title js-reveal" id="hero-title">人と街に夢を</h1>
             <p class="home-hero__lead js-reveal" lang="en">Dreams for people and cities</p>
         </div>
@@ -269,10 +269,14 @@
                 'name' => '社会福祉法人藤暢会',
                 'name_label' => '法人名',
                 'address_label' => '所在地',
-                'main_image' => array('src' => 'company-holdings-main.webp', 'width' => 640, 'height' => 680, 'alt' => '社会福祉法人藤暢会の紹介用仮画像'),
-                'main_image_sp' => array('src' => 'company-fuyoukai-main-sp.webp', 'width' => 1600, 'height' => 1200),
-                'main_image_tablet' => array('src' => 'company-fuyoukai-main-tablet.webp', 'width' => 2160, 'height' => 1215),
-                'gallery' => $home_company_placeholder_gallery,
+                'main_image' => array('src' => 'company-fuyoukai-main.webp', 'width' => 683, 'height' => 768, 'alt' => '社会福祉法人藤暢会の特別養護老人ホームあかりの外観'),
+                'main_image_sp' => array('src' => 'company-fuyoukai-main-sp.webp', 'width' => 1400, 'height' => 1050),
+                'main_image_tablet' => array('src' => 'company-fuyoukai-main-tablet.webp', 'width' => 1400, 'height' => 788),
+                'gallery' => array(
+                    'worker' => array('src' => 'company-fuyoukai-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '施設内で利用者に寄り添う介護スタッフ'),
+                    'site' => array('src' => 'company-fuyoukai-site.webp', 'width' => 560, 'height' => 560, 'alt' => '特別養護老人ホームあかりでの演奏会の様子'),
+                    'meeting' => array('src' => 'company-fuyoukai-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '保育施設で子どもたちを見守るスタッフ'),
+                ),
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '地域に寄り添い、<wbr>人の暮らしを支える。',
                 'paragraphs' => array(

@@ -1917,7 +1917,7 @@ img {
 }
 
 .home-hero__title {
-  font-size: clamp(3.75rem, max(2.1398659966rem + 3.3500837521vw, 1.9178700361rem + 3.6101083032vw), 6.25rem);
+  font-size: clamp(3.75rem, min(2.1398659966rem + 3.3500837521vw, 3.7671480144rem + 1.4440433213vw), 5.5rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.06em;
@@ -1936,7 +1936,7 @@ img {
 
 .home-hero__lead {
   margin: clamp(1.3875rem, min(0.1960008375rem + 2.4790619765vw, 0.8870148917rem + 1.6696750903vw), 2.890625rem) 0 0;
-  font-size: clamp(1.546875rem, max(0.8826947236rem + 1.3819095477vw, 0.7911213899rem + 1.4891696751vw), 2.578125rem);
+  font-size: clamp(1.546875rem, min(0.8826947236rem + 1.3819095477vw, 1.553948556rem + 0.59566787vw), 2.26875rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0.07em;
