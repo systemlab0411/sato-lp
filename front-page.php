@@ -389,7 +389,7 @@
                         <h2 class="home-recruit__title" id="recruit-title">岡山のこれからを、<br>一緒につくりませんか</h2>
                         <p class="home-recruit__description">佐藤建設の採用情報はこちらからご覧いただけます。</p>
                     </div>
-                    <a class="home-recruit__link js-reveal" href="<?php echo esc_url('https://satoukensetsu-recruit.jp/'); ?>" target="_blank" rel="noopener noreferrer" aria-label="佐藤建設の採用サイト（別タブで開く）">
+                    <a class="home-recruit__link" href="<?php echo esc_url('https://satoukensetsu-recruit.jp/'); ?>" target="_blank" rel="noopener noreferrer" aria-label="佐藤建設の採用サイト（別タブで開く）">
                         <span>採用サイトはこちら</span>
                         <span class="home-recruit__link-icon" aria-hidden="true"></span>
                     </a>
