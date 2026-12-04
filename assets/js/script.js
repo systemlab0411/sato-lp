@@ -1,3 +1,100 @@
+// detailsは閉じる前に高さをアニメーションさせ、途中の再クリックにも対応します。
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.header__nav-disclosure').forEach(function(disclosure) {
+        const summary = disclosure.querySelector('summary');
+        if (!summary) return;
+
+        let expanded = disclosure.open;
+        let animation = null;
+
+        summary.addEventListener('click', function(event) {
+            event.preventDefault();
+            const startHeight = disclosure.getBoundingClientRect().height;
+            expanded = !expanded;
+
+            if (animation) {
+                animation.cancel();
+                animation = null;
+            }
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof disclosure.animate !== 'function') {
+                disclosure.open = expanded;
+                disclosure.style.overflow = '';
+                return;
+            }
+
+            disclosure.open = true;
+            disclosure.style.overflow = 'hidden';
+            const endHeight = expanded
+                ? disclosure.getBoundingClientRect().height
+                : summary.getBoundingClientRect().height;
+
+            const currentAnimation = disclosure.animate(
+                [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
+                { duration: 250, easing: 'ease-in-out', fill: 'both' }
+            );
+            animation = currentAnimation;
+
+            currentAnimation.onfinish = function() {
+                if (animation !== currentAnimation) return;
+                disclosure.open = expanded;
+                currentAnimation.cancel();
+                animation = null;
+                disclosure.style.overflow = '';
+            };
+        });
+    });
+});
+
+// 画面上部から3割の位置にあるセクションを、ナビの現在位置として扱います。
+document.addEventListener('DOMContentLoaded', function() {
+    const main = document.querySelector('.lp-home');
+    const nav = document.querySelector('.header__nav');
+    if (!main || !nav) return;
+
+    const topLink = nav.querySelector('.header__nav-link--top');
+    const synergyLink = nav.querySelector('a[href$="#group-synergy"]');
+    const companiesLink = nav.querySelector('.header__nav-link--companies');
+    const links = [topLink, synergyLink, companiesLink].filter(Boolean);
+    const sections = [
+        { element: main.querySelector('.home-hero'), link: topLink },
+        { element: main.querySelector('.home-concept'), link: topLink },
+        { element: main.querySelector('.home-synergy'), link: synergyLink },
+        { element: main.querySelector('.home-companies'), link: companiesLink }
+    ].filter(function(section) { return section.element && section.link; });
+    let frame = null;
+
+    function updateCurrent() {
+        frame = null;
+        const marker = window.innerHeight * 0.3;
+        const current = sections.find(function(section) {
+            const rect = section.element.getBoundingClientRect();
+            return rect.top <= marker && rect.bottom > marker;
+        });
+        links.forEach(function(link) {
+            const active = Boolean(current && current.link === link);
+            link.classList.toggle('header__nav-link--current', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    }
+
+    function scheduleUpdate() {
+        if (frame !== null) return;
+        frame = window.requestAnimationFrame(updateCurrent);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('load', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(scheduleUpdate);
+        observer.observe(main);
+    }
+    updateCurrent();
+});
+
 //onを付与 ハンバーガー
 // document.addEventListener('DOMContentLoaded', function() {
 //     const ham_btn = document.getElementById("js-ham-btn");
@@ -9,10 +106,6 @@
 //     });
 // });
 
-//起動時のちらつき対策
-document.addEventListener('DOMContentLoaded', function() {
-    jQuery('body').fadeIn(1000, "linear");
-});
 jQuery(window).on('load', function(){
     jQuery('body').removeClass('active');
 });

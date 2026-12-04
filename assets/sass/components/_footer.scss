@@ -1,176 +1,291 @@
 @use "../base/_global.scss" as *;
 
 .footer {
-    position: relative;
-    z-index: var(--z-10);
-    padding-top: var(--sec-mt-150);
-    --footer-bg-height: 200px
+  --content-width: #{$content-width-base};
+  --footer-edge: max(20px, calc((100vw - var(--content-width)) / 2 + 20px));
+  position: relative;
+  z-index: 110;
+  overflow: hidden;
+  background: #fbfbfb;
+  color: var(--main-color);
+
+  a {
+    color: inherit;
+    @include link-color(var(--black));
+  }
+
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+
+  p {
+    font-size: inherit;
+  }
 }
-.footer__cnt {
-    @include container;
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 37.45614% minmax(0, 1fr);
+  padding-top: space-size(50px);
+  padding-bottom: space-size(88px);
+  @include note {
+    grid-template-columns: 180px minmax(0, 1fr);
+    column-gap: 32px;
+  }
+  @include sp {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
 }
-.footer__main {
-    background-color: var(--white);
-    border-radius: var(--bord-r-20);
-}
-.footer__main-inner {
-    @include container-s;
+
+.footer__content {
+  @include sp {
     display: flex;
-    padding-top: var(--sec-mt-60);
-    padding-bottom: var(--sec-mb-70);
-    justify-content: space-between;
-    @include sp {
-        flex-direction: column;
-        padding: 40px 25px 40px 30px;
-        row-gap: 84px;
-    }
+    flex-direction: column;
+    gap: 32px;
+  }
 }
-.footer__info {
-    width: fit-content;
-}
+
 .footer__logo {
-    width: 180px;
-    height: 34px;
-}
-.footer__name {
-    padding-top: 30px;
-}
-.footer__address {
-    padding-top: 9px;
-}
-.footer__tel {
-    padding-top: 6px;
-}
-.footer__icons {
-    margin-top: 20px;
-    display: flex;
-    gap: 30px;
-}
-.footer__icon {
-    width: 30px;
-    aspect-ratio: 1/1;
-}
-.footer__nav {
-    display: flex;
-    gap: 80px;
-    @include sp-s {
-        gap: 30px;
-    }
-}
-.footer__nav-item {
-    &--no1 {
-        padding-top: 30px;
-    }
-    &--has-child {
-        margin-top: 40px;
-    }
-}
-.footer__nav-link {
-    &--is-active {
-        .footer__nav-link-en {
-            color: var(--main-color);
-        }
-    }
-    position: relative;
     display: block;
-    width: max-content;
-    &::before {
-        position: absolute;
-        content: '';
-        width: 100%;
-        height: 1px;
-        background-color: var(--main-color);
-        bottom: 0;
-        left: 0;
-        transition: .3s;
-        transform: scale(0);
+    width: fit-content;
+    height: 50px;
+
+    img {
+        width: 179.281px;
+        height: 50px;
+        object-fit: contain;
     }
-    &:hover {
-        &::before {
-            transform: scale(1);
-        }
-    }
-}
-.footer__nav-link-en {
-    display: block;
-    font-size: var(--fs-14);
-    line-height: var(--line-h-small);
-    letter-spacing: var(--ltr-spa-small);
-}
-.footer__nav-link-main {
-    display: block;
-    letter-spacing: var(--ltr-spa-large);
-    line-height: var(--line-h-large);
-    padding-left: 16px;
-    position: relative;
-    &--deco {
-        position: absolute;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background-color: var(--main-color);
-        top: 48%;
-        left: 0;
-        transform: translateY(-50%);
-    }
-}
-.footer__nav-sub-item {
-    &--no1 {
-        margin-top: 20px;
-    }
-}
-.footer__nav-sub-link {
-    position: relative;
-    font-size: var(--fs-14);
-    &::before {
-        position: absolute;
-        content: '';
-        width: 100%;
-        height: 1px;
-        background-color: var(--main-color);
-        bottom: 0;
-        left: 0;
-        transition: .3s;
-        transform: scale(0);
-    }
-    &:hover {
-        &::before {
-            transform: scale(1);
-        }
-    }
+  @include sp {
+    justify-self: center;
+  }
 }
 
+.footer__main {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: space-size(30px);
+  min-height: 154px;
+  padding-bottom: space-size(40px);
 
-
-.footer__copyrights {
-    padding-block: 37px 41px;
-}
-.footer__copyrights-text {
-    width: 100%;
-    text-align: center;
-    font-size: var(--fs-16);
-    font-weight: var(--fw-400);
-    line-height: var(--line-h-regular);
-    letter-spacing: var(--ltr-spa-regular);
-    color: var(--white);
-}
-
-
-.footer__bg {
+  &::after {
     position: absolute;
-    background-color: var(--main-color);
-    width: 100%;
-    height: var(--footer-bg-height);
+    right: calc(-1 * var(--footer-edge));
     bottom: 0;
     left: 0;
-    z-index: var(--z-m-10);
+    height: 1px;
+    background-color: var(--main-color);
+    content: '';
+  }
+  @include sp {
+    // 会社情報・企業リンク・ページリンクを、DOMを変えずに縦に並べます。
+    display: contents;
+    &::after {
+      display: none;
+    }
+  }
 }
-.footer__bg-curtain {
+
+.footer__company {
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: .06em;
+  @include sp {
+    text-align: center;
+  }
+}
+
+.footer__name {
+    font-weight: 700;
+    line-height: 1;
+  @include sp {
+    line-height: 1.6;
+  }
+}
+
+.footer__address {
+  margin-top: space-size(20px);
+  font-style: normal;
+
+  p {
+    font-size: 1rem;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+  @include sp {
+    margin-top: 16px;
+    .sp-block {
+      display: block;
+    }
+    p {
+      line-height: 1.8;
+    }
+  }
+}
+
+.footer__number {
+    font-weight: 500;
+}
+
+.footer__phone {
+    margin-top: 10px;
+
+    p {
+        line-height: 1.6;
+    }
+}
+
+.footer__pages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+  gap: space-size(30px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .06em;
+  @include sp {
+    order: 2;
+    align-items: center;
+    gap: 8px;
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      line-height: 1.6;
+    }
+  }
+}
+
+.footer__companies {
+  padding-top: space-size(50px);
+  @include sp {
+    position: relative;
+    order: 1;
+    padding-top: 32px;
+    &::before {
+      position: absolute;
+      top: 0;
+      right: calc(-1 * var(--content-padding));
+      left: calc(-1 * var(--content-padding));
+      height: 1px;
+      background-color: var(--main-color);
+      content: '';
+    }
+  }
+}
+
+.footer__company-list {
+  --company-column-gap: #{space-size(40px)};
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  row-gap: space-size(30px);
+  column-gap: var(--company-column-gap);
+  width: 100%;
+  // 3列分の間隔が広がっても、リンクを収める幅を維持します。
+  max-width: calc(650px + (var(--company-column-gap) - 40px) * 2);
+  @include sp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    max-width: none;
+  }
+}
+
+.footer__company-item {
+  max-width: 100%;
+  flex: 0 0 auto;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: .06em;
+
+  // 次のリンクが始まる位置を揃える項目に指定します。
+  &--min-width {
+    min-width: 175px;
+  }
+  @include sp {
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+}
+
+.footer__company-link {
+  max-width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  width: fit-content;
+  padding-left: 12px;
+  white-space: nowrap;
+
+  &::before {
     position: absolute;
-    width: 100%;
-    height: calc(100% - var(--footer-bg-height));
-    top: 0;
+    bottom: 0;
     left: 0;
-    background-color: rgba($white, .8);
-    z-index: var(--z-m-10);
+    width: 2px;
+    height: 14px;
+    background: linear-gradient(to bottom, var(--main-color) 50%, #272222 50%);
+    content: '';
+  }
+  @include hover-capable {
+    &:hover {
+      --external-icon-filter: grayscale(1) brightness(.65) contrast(1000%);
+    }
+  }
+  &:focus-visible {
+    --external-icon-filter: grayscale(1) brightness(.65) contrast(1000%);
+  }
+  @include sp {
+    align-items: center;
+    min-height: 44px;
+    line-height: 1.6;
+    white-space: normal;
+    &::before {
+      top: 15px;
+      bottom: auto;
+    }
+  }
+  @include sp-ss {
+    min-height: 36px;
+    &::before {
+      top: calc(50% - 7px);
+    }
+  }
+}
+
+.footer__company-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer__bottom {
+  padding: space-size(28px) space-size(40px) space-size(28px) 0;
+  background: url('../images/footer-divider.svg') repeat-x left top;
+  text-align: center;
+  @include sp {
+    padding: 24px var(--content-padding);
+  }
+}
+
+.footer__copyright {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .1em;
+
+  small {
+    font-size: inherit;
+  }
+  @include sp {
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
 }

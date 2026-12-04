@@ -1,0 +1,18 @@
+.external-icon {
+  position: relative;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 15px;
+
+  img {
+    position: absolute;
+    top: 0;
+    left: -.5px;
+    width: 18.5px;
+    height: 15.5px;
+    object-fit: contain;
+    // SVGの白い塗りを維持し、線の色だけを切り替えます。
+    filter: var(--external-icon-filter, none);
+    transition: filter .3s;
+  }
+}

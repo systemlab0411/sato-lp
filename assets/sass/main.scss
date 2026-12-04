@@ -3,16 +3,20 @@
 
 @use 'components/btn' as *;
 @use 'components/cta' as *;
+@use 'components/external-icon' as *;
 @use 'components/footer' as *;
 @use 'components/header' as *;
 @use 'components/nav' as *;
+@use 'components/reveal' as *;
 @use 'components/privacy' as *;
 @use 'components/texts' as *;
 @use 'components/ttl' as *;
+@use 'components/u-page-header' as *;
 @use 'components/u-page-ttl' as *;
 
 @use 'pages/404' as *;
 @use 'pages/about' as *;
+@use 'pages/contact' as *;
 @use 'pages/home' as *;
 @use 'pages/news' as *;
 @use 'pages/recruit' as *;
