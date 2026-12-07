@@ -4,11 +4,12 @@
     <section class="home-hero" aria-labelledby="hero-title">
         <?php
         $hero_images = array(
-            array('src' => 'hero-slide-01.webp', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-01-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-02.webp', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-02-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-01.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-01-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-02.webp', 'width' => 843, 'height' => 947, 'sp' => array('src' => 'hero-slide-02-sp.webp', 'width' => 400, 'height' => 960)),
             array('src' => 'hero-slide-03.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-03-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-04-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-05.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-05-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-04-sp.webp', 'width' => 830, 'height' => 1992)),
+            array('src' => 'hero-slide-05.webp', 'width' => 883, 'height' => 991, 'sp' => array('src' => 'hero-slide-05-sp.webp', 'width' => 575, 'height' => 1380)),
+            array('src' => 'hero-slide-06.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-06-sp.webp', 'width' => 900, 'height' => 2160)),
         );
         ?>
         <div class="home-hero__photos" aria-hidden="true">
@@ -246,7 +247,7 @@
                 'main_image_sp' => array('src' => 'company-sanei-main-sp.webp', 'width' => 1600, 'height' => 1200),
                 'main_image_tablet' => array('src' => 'company-sanei-main-tablet.webp', 'width' => 2160, 'height' => 1215),
                 'gallery' => array(
-                    'worker' => array('src' => 'company-sanei-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '三栄工業株式会社の看板'),
+                    'worker' => array('src' => 'company-sanei-signboard.webp', 'width' => 460, 'height' => 560, 'alt' => '三栄工業株式会社の看板'),
                     'site' => array('src' => 'company-sanei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '三栄工業株式会社のオフィス'),
                     'meeting' => array('src' => 'company-sanei-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '設備工事に取り組むスタッフ'),
                 ),
