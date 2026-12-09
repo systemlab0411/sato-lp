@@ -20,6 +20,13 @@
   inset: 0 auto 0 220px;
   width: 100vw;
   overflow: hidden;
+  &::after {
+    position: absolute;
+    inset: 0;
+    background-color: rgb(39 34 34 / 20%);
+    pointer-events: none;
+    content: '';
+  }
 
   @include note {
     left: 0;
@@ -42,28 +49,6 @@
   @include note {
     flex-basis: calc(100vw / 1.2);
     width: calc(100vw / 1.2);
-  }
-}
-
-.home-hero__toggle {
-  position: absolute;
-  right: var(--content-padding);
-  bottom: 20px;
-  padding: .75em 1em;
-  border: 1px solid currentColor;
-  border-radius: 2px;
-  background: rgb(0 0 0 / 55%);
-  font-size: .875rem;
-  line-height: 1.4;
-  color: #fff;
-  &:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
-  }
-
-  @include note {
-    min-width: 44px;
-    min-height: 44px;
   }
 }
 
@@ -271,7 +256,12 @@
   }
   .home-concept--scroll & {
     @include sp {
-      display: contents;
+      grid-area: 1 / 1;
+      justify-self: center;
+      align-self: center;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      gap: sp-space-size(24px);
     }
   }
 }
@@ -290,13 +280,6 @@
   @include sp {
     gap: sp-space-size(24px);
     font-size: sp-heading-size(18px);
-  }
-  .home-concept--scroll & {
-    @include sp {
-      grid-area: 1 / 1;
-      justify-self: center;
-      align-self: center;
-    }
   }
 }
 

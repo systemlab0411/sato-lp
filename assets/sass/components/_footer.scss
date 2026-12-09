@@ -192,10 +192,14 @@
   max-width: calc(650px + (var(--company-column-gap) - 40px) * 2);
   @include sp {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: start;
+    gap: 0 16px;
+    max-width: none;
+  }
+  @include sp-min {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: 0;
-    max-width: none;
   }
 }
 
@@ -245,7 +249,9 @@
   }
   @include sp {
     align-items: center;
+    gap: 4px;
     min-height: 44px;
+    padding-left: 8px;
     line-height: 1.6;
     white-space: normal;
     &::before {
@@ -264,6 +270,25 @@
 .footer__company-label {
   min-width: 0;
   overflow-wrap: anywhere;
+  @include sp {
+    text-wrap: balance;
+    white-space: nowrap;
+    &--wrap {
+      white-space: normal;
+    }
+  }
+}
+
+.footer__company-link .external-icon {
+  @include sp {
+    flex-basis: 12px;
+    width: 12px;
+    height: 10px;
+    img {
+      width: 12.5px;
+      height: 10.5px;
+    }
+  }
 }
 
 .footer__bottom {

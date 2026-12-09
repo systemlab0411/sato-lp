@@ -66,6 +66,7 @@ $content-padding: 20px;
 
 // ブレークポイント。既存のmixin名はそのまま使えます。
 $breakpoint-sp-ss: 450px;
+$breakpoint-sp-min: 360px;
 $breakpoint-sp-s: 600px;
 $breakpoint-sp: 768px;
 $breakpoint-tab: 959px;
@@ -76,6 +77,11 @@ $breakpoint-desk: 1280px;
     @media (max-width: $breakpoint-sp-ss) {
         @content;
     }
+}
+@mixin sp-min {
+  @media (max-width: $breakpoint-sp-min) {
+    @content;
+  }
 }
 @mixin sp-s {
     @media (max-width: $breakpoint-sp-s) {

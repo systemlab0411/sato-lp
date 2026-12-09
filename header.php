@@ -13,13 +13,13 @@
 <body <?php body_class(); ?> id="body">
   <?php wp_body_open(); ?>
   
+<div class="site-layout">
 <header class="header">
     <a class="header__logo" href="<?php echo esc_url(home_url('/')); ?>" aria-label="SATO GROUP トップページ">
         <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/logo-sato-group.svg" width="251" height="70" alt="SATO GROUP">
     </a>
     <button class="header__toggle" type="button" aria-controls="header-navigation" aria-expanded="false" aria-label="メニューを開く" hidden>
         <span class="header__toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="header__toggle-label" aria-hidden="true">MENU</span>
     </button>
     <div class="header__backdrop" aria-hidden="true" hidden></div>
     <nav class="header__nav" id="header-navigation" aria-label="サイトナビゲーション">

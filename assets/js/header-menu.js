@@ -25,8 +25,6 @@ document.addEventListener('DOMContentLoaded', function() {
         document.documentElement.classList.toggle('has-mobile-menu', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-        const label = toggle.querySelector('.header__toggle-label');
-        if (label) label.textContent = open ? 'CLOSE' : 'MENU';
         nav.inert = mobile.matches && !open;
         backdrop.hidden = !open;
         if (!open && restoreFocus && mobile.matches) toggle.focus();
