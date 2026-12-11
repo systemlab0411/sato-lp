@@ -127,11 +127,10 @@ document.addEventListener('DOMContentLoaded', function() {
         if (context.conditions.conceptMobile) {
             document.querySelectorAll('.js-concept').forEach(function(root) {
                 const stage = root.querySelector('.js-concept-stage');
-                const statement = root.querySelector('.js-concept-panel[data-concept-step="statement"]');
-                const closing = root.querySelector('.js-concept-panel[data-concept-step="closing"]');
+                const body = root.querySelector('.js-concept-panel[data-concept-step="body"]');
                 const title = root.querySelector('.js-concept-panel[data-concept-step="title"]');
-                if (!stage || !statement || !closing || !title) return;
-                const panels = [statement, closing, title];
+                if (!stage || !body || !title) return;
+                const panels = [body, title];
                 root.classList.add('home-concept--scroll');
                 // 横向きや文字拡大で収まらない場合は、全文を通常の並びで表示します。
                 if (panels.some(function(panel) { return panel.scrollHeight + 40 > stage.clientHeight; })) {
@@ -152,8 +151,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 function selectPanel(trigger) {
                     // スクロールは文章の選択だけに使い、文字の出現は時間で自動再生します。
                     const index = trigger.scroll() < trigger.start ? -1
-                        : trigger.progress < 1.02 / 2.82 ? 0
-                        : trigger.progress < 2.02 / 2.82 ? 1 : 2;
+                        : trigger.progress < 2.02 / 2.82 ? 0 : 1;
                     if (index === currentPanel) return;
                     const previous = currentPanel;
                     currentPanel = index;

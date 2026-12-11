@@ -1,8 +1,7 @@
 document.addEventListener('DOMContentLoaded', async function () {
 	const viewport = document.querySelector('.home-hero__photos');
 	const track = document.querySelector('.home-hero__track');
-	const toggle = document.querySelector('.home-hero__toggle');
-	if (!viewport || !track || !toggle || typeof track.animate !== 'function') return;
+	if (!viewport || !track || typeof track.animate !== 'function') return;
 
 	const photos = Array.from(track.children);
 	if (photos.length < 2) return;
@@ -24,7 +23,6 @@ document.addEventListener('DOMContentLoaded', async function () {
 	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const configuredSpeed = Number(track.dataset.heroSpeed);
 	const speed = configuredSpeed > 0 ? configuredSpeed : 40;
-	let pausedByUser = reducedMotion.matches;
 	let inView = true;
 	let animation = null;
 	let duration = 0;
@@ -32,10 +30,8 @@ document.addEventListener('DOMContentLoaded', async function () {
 
 	function updatePlayback() {
 		if (!animation) return;
-		if (pausedByUser || document.hidden || !inView) animation.pause();
+		if (reducedMotion.matches || document.hidden || !inView) animation.pause();
 		else animation.play();
-		toggle.textContent = pausedByUser ? '▷' : '||';
-		toggle.setAttribute('aria-label', pausedByUser ? 'スライドショーを再生' : 'スライドショーを停止');
 	}
 
 	function updateAnimation() {
@@ -55,15 +51,8 @@ document.addEventListener('DOMContentLoaded', async function () {
 		updatePlayback();
 	}
 
-	toggle.addEventListener('click', function () {
-		pausedByUser = !pausedByUser;
-		updatePlayback();
-	});
 	document.addEventListener('visibilitychange', updatePlayback);
-	reducedMotion.addEventListener('change', function (event) {
-		if (event.matches) pausedByUser = true;
-		updatePlayback();
-	});
+	reducedMotion.addEventListener('change', updatePlayback);
 
 	if (typeof IntersectionObserver === 'function') {
 		const observer = new IntersectionObserver((entries) => {
@@ -88,5 +77,4 @@ document.addEventListener('DOMContentLoaded', async function () {
 	}
 
 	updateAnimation();
-	toggle.hidden = false;
 });
