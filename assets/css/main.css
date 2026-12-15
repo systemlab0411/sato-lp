@@ -1392,11 +1392,12 @@ img {
     z-index: 102;
     align-items: center;
     justify-content: center;
-    width: 64px;
+    width: 55.5880228571px;
     min-height: 64px;
     border: 0;
     border-radius: 0;
-    background-color: rgba(255, 255, 255, 0.5);
+    background-color: #fff;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     color: var(--main-color);
     cursor: pointer;
     pointer-events: auto;

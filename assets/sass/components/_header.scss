@@ -509,11 +509,13 @@
     z-index: 102;
     align-items: center;
     justify-content: center;
-    width: 64px;
+    // ロゴの六角形の外周（幅60.7994・高さ70）に合わせます。
+    width: calc(64px * 60.7994 / 70);
     min-height: 64px;
     border: 0;
     border-radius: 0;
-    background-color: rgb(255 255 255 / 50%);
+    background-color: #fff;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     color: var(--main-color);
     cursor: pointer;
     pointer-events: auto;
