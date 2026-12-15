@@ -1396,8 +1396,18 @@ img {
     min-height: 64px;
     border: 0;
     border-radius: 0;
-    background-color: #fff;
+    background-color: var(--main-color);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .header__toggle::before {
+    position: absolute;
+    inset: 1px;
+    background-color: #fff;
+    clip-path: inherit;
+    pointer-events: none;
+    content: "";
+  }
+  .header__toggle {
     color: var(--main-color);
     cursor: pointer;
     pointer-events: auto;
