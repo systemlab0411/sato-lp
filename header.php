@@ -24,7 +24,7 @@
     <div class="header__backdrop" aria-hidden="true" hidden></div>
     <nav class="header__nav" id="header-navigation" aria-label="サイトナビゲーション">
         <ul class="header__nav-list">
-            <li class="header__nav-item"><a class="header__nav-link header__nav-link--top<?php if (is_front_page()) : ?> header__nav-link--current<?php endif; ?>" href="<?php echo esc_url(home_url('/#top')); ?>" lang="en">TOP</a></li>
+            <li class="header__nav-item"><a class="header__nav-link header__nav-link--top" href="<?php echo esc_url(home_url('/#top')); ?>" lang="en">TOP</a></li>
             <li class="header__nav-item"><a class="header__nav-link" href="<?php echo esc_url(home_url('/#group-synergy')); ?>">グループの強み</a></li>
             <li class="header__nav-item">
                 <details class="header__nav-disclosure">

@@ -1021,22 +1021,10 @@ img {
   width: fit-content;
   min-height: 1rem;
   padding-inline: 5px;
-}
-.header__nav-link--current::before {
-  position: absolute;
-  top: 9px;
-  left: 0;
-  z-index: -1;
-  width: 100%;
-  height: 10px;
-  background: rgba(21, 178, 154, 0.2);
-  transform-origin: left;
-  animation: header-nav-current 0.3s ease both;
-  content: "";
+  font-weight: 500;
 }
 .header__nav-link--top {
   min-width: 40px;
-  font-weight: 400;
 }
 .header__nav-link--companies {
   gap: 19px;
@@ -1051,20 +1039,7 @@ img {
   height: 11px;
   object-fit: contain;
 }
-@media (prefers-reduced-motion: reduce) {
-  .header__nav-link--current::before {
-    animation: none;
-  }
-}
 
-@keyframes header-nav-current {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
 .header__nav-companies {
   margin: 15px 0 0;
 }
@@ -1360,10 +1335,6 @@ img {
     min-height: 44px;
     line-height: 1.6;
   }
-  .header__nav-link--current::before {
-    top: auto;
-    bottom: 8px;
-  }
 }
 
 @media (max-width: 1080px) {
@@ -1400,6 +1371,194 @@ img {
   }
 }
 
+@media (min-width: 1081px) {
+  .site-layout {
+    display: block;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header {
+    contain: none;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__toggle {
+    position: fixed;
+    top: calc(var(--admin-bar-height) + 32px);
+    right: 40px;
+    z-index: 102;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    min-height: 64px;
+    border: 0;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--main-color);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header--menu-ready .header__toggle {
+    display: flex;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__nav {
+    position: fixed;
+    inset: var(--admin-bar-height) 0 auto;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - var(--admin-bar-height));
+    gap: 24px;
+    padding: 156px max(60px, (100vw - 1100px) / 2) 32px;
+    border-radius: 0 0 12px 12px;
+    background-color: #fff;
+    box-shadow: 0 8px 24px rgba(39, 34, 34, 0.1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .header__nav::before {
+    display: none;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header--menu-ready .header__nav {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0s 0.3s;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header--menu-open .header__nav {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header--menu-open .header__logo {
+    position: fixed;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__nav-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: start;
+    gap: 16px 64px;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__nav-item {
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+  .header__nav-item:last-child {
+    grid-column: 2;
+    grid-row: 1/span 3;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__nav-link {
+    min-height: 44px;
+  }
+  .header__nav-link--companies {
+    font-size: 1.25rem;
+  }
+  .header__nav-link--companies img {
+    display: none;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__nav-companies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 24px;
+    margin-top: 12px;
+  }
+  .header__nav-companies li {
+    font-size: 1rem;
+    line-height: 1.6;
+    white-space: normal;
+  }
+  .header__nav-companies li::before {
+    top: 17px;
+  }
+  .header__nav-companies a {
+    min-height: 40px;
+    padding-block: 6px;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__nav-contact {
+    width: 280px;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header__backdrop {
+    position: fixed;
+    inset: var(--admin-bar-height) 0 0;
+    z-index: 90;
+    background-color: rgba(39, 34, 34, 0.4);
+    pointer-events: auto;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header--menu-open .header__backdrop {
+    display: block;
+  }
+}
+
+@media (min-width: 1081px) {
+  .header:not(.header--menu-ready) {
+    padding-top: 130px;
+  }
+  .header:not(.header--menu-ready) .header__nav {
+    position: relative;
+    height: auto;
+    padding-top: 60px;
+  }
+}
+
+@media (min-width: 1081px) and (prefers-reduced-motion: reduce) {
+  .header--menu-ready .header__nav {
+    transition: none;
+  }
+}
+
+@media (min-width: 1081px) {
+  .has-header-menu .header:not(.header--menu-ready) {
+    padding-top: 0;
+  }
+  .has-header-menu .header:not(.header--menu-ready) .header__nav {
+    position: fixed;
+    height: auto;
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
 .js-reveal__text {
   min-width: 0;
 }
@@ -1426,7 +1585,6 @@ img {
   background-color: var(--white);
   padding-top: clamp(3rem, min(0.4237855946rem + 5.3601340034vw, 1.9178700361rem + 3.6101083032vw), 6.25rem);
   padding-bottom: var(--sec-mt-100);
-  padding-left: 210px;
 }
 .privacy p {
   line-height: 2;
@@ -1653,7 +1811,6 @@ img {
 
 .u-page__header {
   padding-top: calc(130px + clamp(3rem, min(0.4237855946rem + 5.3601340034vw, 1.9178700361rem + 3.6101083032vw), 6.25rem));
-  padding-left: 210px;
   text-align: center;
 }
 @media (max-width: 1080px) {
@@ -1768,7 +1925,6 @@ img {
 .notfound {
   padding-top: clamp(3rem, min(0.4237855946rem + 5.3601340034vw, 1.9178700361rem + 3.6101083032vw), 6.25rem);
   padding-bottom: clamp(5.625rem, min(0.7945979899rem + 10.0502512563vw, 3.5960063177rem + 6.7689530686vw), 11.71875rem);
-  padding-left: 210px;
 }
 @media (max-width: 1080px) {
   .notfound {
@@ -1819,9 +1975,6 @@ img {
   margin-top: 0;
 }
 
-.contact-page .contact-form {
-  padding-left: 210px;
-}
 @media (max-width: 1080px) {
   .contact-page .contact-form {
     padding-left: 0;
@@ -1909,7 +2062,7 @@ img {
 
 .home-hero__photos {
   position: absolute;
-  inset: 0 auto 0 220px;
+  inset: 0 auto 0 0;
   width: 100vw;
   overflow: hidden;
 }

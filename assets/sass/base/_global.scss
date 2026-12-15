@@ -113,6 +113,12 @@ $breakpoint-desk: 1280px;
         @content;
     }
 }
+// 1080px以下の既存表示を維持し、PCだけを調整します。
+@mixin noteOver {
+  @media (min-width: ($breakpoint-note + 1px)) {
+    @content;
+  }
+}
 @mixin desk {
     @media (max-width: $breakpoint-desk) {
         @content;

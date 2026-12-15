@@ -14,10 +14,10 @@
   }
 }
 
-// 左220pxを空け、半画面幅の写真を連続して流します。
+// 半画面幅の写真を、画面の左端から連続して流します。
 .home-hero__photos {
   position: absolute;
-  inset: 0 auto 0 220px;
+  inset: 0 auto 0 0;
   width: 100vw;
   overflow: hidden;
   &::after {

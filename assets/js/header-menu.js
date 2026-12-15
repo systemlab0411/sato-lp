@@ -1,3 +1,6 @@
+// headで実行し、PCメニューを初期化前に表示しないようにします。
+document.documentElement.classList.add('has-header-menu');
+
 document.addEventListener('DOMContentLoaded', function() {
     const header = document.querySelector('.header');
     if (!header) return;
@@ -6,14 +9,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const backdrop = header.querySelector('.header__backdrop');
     if (!toggle || !nav || !backdrop) return;
 
-    // CSSのnote mixinと同じ、1080px以下でメニューを切り替えます。
+    // 開閉処理は共通にし、1080pxでPC・スマホの表示だけを切り替えます。
     const mobile = window.matchMedia('(max-width: 1080px)');
     const background = Array.from(document.querySelectorAll('main, .footer'));
     let open = false;
     let previousInert = [];
 
+    const disclosure = nav.querySelector('.header__nav-disclosure');
+    const summary = disclosure && disclosure.querySelector('summary');
+    let mobileDisclosureOpen = disclosure ? disclosure.open : false;
+
+    function syncDisclosure() {
+        if (!disclosure || !summary) return;
+        // PCは企業一覧を常時展開。スマホでは元の開閉状態に戻します。
+        disclosure.open = mobile.matches ? mobileDisclosureOpen : true;
+        summary.inert = !mobile.matches;
+    }
+    if (disclosure) disclosure.addEventListener('toggle', function() {
+        if (mobile.matches) mobileDisclosureOpen = disclosure.open;
+    });
+
     function setOpen(next, restoreFocus) {
-        const nextOpen = mobile.matches && next;
+        const nextOpen = next;
         if (nextOpen && !open) {
             previousInert = background.map(function(element) { return element.inert; });
             background.forEach(function(element) { element.inert = true; });
@@ -25,9 +42,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.documentElement.classList.toggle('has-mobile-menu', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-        nav.inert = mobile.matches && !open;
+        nav.inert = !open;
         backdrop.hidden = !open;
-        if (!open && restoreFocus && mobile.matches) toggle.focus();
+        if (!open && restoreFocus) toggle.focus();
     }
 
     toggle.addEventListener('click', function() { setOpen(!open, false); });
@@ -56,10 +73,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     mobile.addEventListener('change', function() {
+        syncDisclosure();
         const focusWasInNav = nav.contains(document.activeElement);
         setOpen(false, focusWasInNav);
     });
     window.addEventListener('pageshow', function() { setOpen(false, false); });
+    syncDisclosure();
     header.classList.add('header--menu-ready');
     toggle.hidden = false;
     setOpen(false, false);

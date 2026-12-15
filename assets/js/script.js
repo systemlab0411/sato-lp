@@ -73,7 +73,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         links.forEach(function(link) {
             const active = Boolean(current && current.link === link);
-            link.classList.toggle('header__nav-link--current', active);
             if (active) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
         });
