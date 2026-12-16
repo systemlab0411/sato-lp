@@ -1,3 +1,8 @@
+// 初期画面の文字は、GSAPの開始状態を設定するまで非表示にします。
+[data-hero-intro='pending'] .js-reveal-group--intro {
+  visibility: hidden;
+}
+
 // 文字分割は実行中だけ使用し、完了・画面条件の切り替え時に元の文章へ戻します。
 .js-reveal__text {
   min-width: 0;

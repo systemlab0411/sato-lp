@@ -131,25 +131,11 @@
 		min-width: 40px;
 	}
 
-	&--companies {
-		gap: 19px;
-		cursor: pointer;
-		list-style: none;
-
-		&::-webkit-details-marker {
-			display: none;
-		}
-
-		img {
-			width: 11px;
-			height: 11px;
-			object-fit: contain;
-		}
-	}
 }
 
 .header__nav-companies {
 	margin: 15px 0 0;
+  padding-left: 5px;
 
 	li {
 		position: relative;
@@ -177,103 +163,55 @@
 }
 
 .header__nav-contact {
-	--contact-line-scale: 0;
-	--contact-icon-background: #f6f6f6;
-	--contact-arrow-animation: none;
-	position: relative;
-	max-width: 100%;
-	display: flex;
-	flex-shrink: 0;
-	align-items: center;
-	justify-content: space-between;
-	min-width: 150px;
-	width: fit-content;
-	gap: 10px;
-	min-height: 50px;
-	padding-bottom: 10px;
-	font-size: 0.9375rem;
-	font-weight: 500;
-	line-height: 1;
-	letter-spacing: 0.06em;
+  --contact-icon-background: transparent;
+  --contact-arrow-offset: 0px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 240px;
+  max-width: 100%;
+  min-height: 56px;
+  padding: 8px 16px 8px 24px;
+  border: 1px solid var(--main-color);
+  background-color: #fff;
+  font-size: to-rem(16px);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .06em;
+}
 
-	&::before,
-	&::after {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		left: 0;
-		height: 1px;
-		content: '';
-	}
-	&::before {
-		background-color: var(--header-text);
-	}
-	&::after {
-		background-color: var(--main-color);
-		transform: scaleX(var(--contact-line-scale));
-		transform-origin: left;
-		transition: transform 0.3s;
-	}
-	@include hover-capable {
-		&:hover {
-			--contact-line-scale: 1;
-			--contact-icon-background: var(--main-color);
-			--contact-arrow-animation: header-contact-arrow 0.3s ease both;
-			--contact-arrow-filter: brightness(0) invert(1);
-		}
-	}
-	&:focus-visible {
-		--contact-line-scale: 1;
-		--contact-icon-background: var(--main-color);
-		--contact-arrow-animation: header-contact-arrow 0.3s ease both;
-		--contact-arrow-filter: brightness(0) invert(1);
-	}
-	@include reduced-motion {
-		&::after {
-			transition: none;
-		}
-	}
+// ヘッダー共通のリンク色より、ボタン用の文字色を優先します。
+.header a.header__nav-contact {
+  color: var(--main-color);
+  @include hover-capable {
+    &:hover {
+      --contact-arrow-offset: 4px;
+    }
+  }
+  &:focus-visible {
+    --contact-arrow-offset: 4px;
+  }
 }
 
 .header__nav-contact-icon {
-	flex: 0 0 40px;
-	width: 40px;
-	height: 40px;
-	overflow: hidden;
-	border-radius: 2px;
-	background-color: var(--contact-icon-background);
-	transition: background-color 0.3s;
-	img {
-		filter: var(--contact-arrow-filter, none);
-		transition: filter 0.3s;
-		animation: var(--contact-arrow-animation);
-	}
-	@include reduced-motion {
-		transition: none;
-		img {
-			transition: none;
-			animation: none;
-		}
-	}
-}
-
-@keyframes header-contact-arrow {
-	0% {
-		transform: translateX(0);
-		opacity: 1;
-	}
-	49% {
-		transform: translateX(100%);
-		opacity: 0;
-	}
-	50% {
-		transform: translateX(-100%);
-		opacity: 0;
-	}
-	100% {
-		transform: translateX(0);
-		opacity: 1;
-	}
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--contact-icon-background);
+  img {
+    transform: translateX(var(--contact-arrow-offset));
+    transition: transform .3s;
+  }
+  @include reduced-motion {
+    img {
+      transform: none;
+      transition: none;
+    }
+  }
 }
 
 .header {
@@ -378,7 +316,8 @@
 		width: 100%;
 		height: auto;
 		gap: 32px;
-		padding: 24px var(--content-padding) 32px;
+		padding: 32px var(--content-padding);
+    border-radius: 0 0 12px 12px;
 		background-color: #fff;
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -440,10 +379,28 @@
 }
 
 .header__nav-list {
-	@include note {
-		width: 100%;
-		gap: 12px;
-	}
+  @include note {
+    align-self: center;
+    width: 100%;
+    max-width: 480px;
+    gap: 16px;
+  }
+}
+
+.header__nav-item {
+  @include note {
+    font-size: to-rem(18px);
+    line-height: 1.6;
+    &--companies {
+      width: 100%;
+      margin-top: 8px;
+    }
+    &--contact {
+      width: 100%;
+      max-width: 230px;
+      margin-top: 16px;
+    }
+  }
 }
 
 .header__nav-link {
@@ -455,7 +412,7 @@
 
 .header__nav-companies {
 	@include note {
-		margin-top: 4px;
+		margin-top: 12px;
 		li {
 			line-height: 1.6;
 			white-space: normal;
@@ -472,7 +429,7 @@
 
 .header__nav-contact {
 	@include note {
-		width: min(100%, 240px);
+		width: 100%;
 	}
 }
 
@@ -543,7 +500,6 @@
     width: 100%;
     height: auto;
     max-height: calc(100dvh - var(--admin-bar-height));
-    gap: 24px;
     padding: 156px max(60px, calc((100vw - 1100px) / 2)) 32px;
     border-radius: 0 0 12px 12px;
     background-color: #fff;
@@ -592,9 +548,13 @@
 
 .header__nav-item {
   @include noteOver {
-    font-size: to-rem(24px);
+    font-size: to-rem(20px);
     line-height: 1.6;
-    &:last-child {
+    &--contact {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    &--companies {
       grid-column: 2;
       grid-row: 1 / span 3;
     }
@@ -604,12 +564,6 @@
 .header__nav-link {
   @include noteOver {
     min-height: 44px;
-    &--companies {
-      font-size: to-rem(20px);
-      img {
-        display: none;
-      }
-    }
   }
 }
 
@@ -636,8 +590,8 @@
 
 .header__nav-contact {
   @include noteOver {
-    width: 280px;
-    margin-top: 0;
+    width: 240px;
+    margin-top: 8px;
   }
 }
 

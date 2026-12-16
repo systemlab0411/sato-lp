@@ -1,5 +1,5 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="40" viewBox="10.1665 10.332 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Group 4007">
-<path id="Union" d="M24.333 20.332L20.999 23.665V21.167H16V19.5H20.999V16.999L24.333 20.332Z" fill="#272222"/>
+<path id="Union" d="M16 20.332H24.333M20.999 18.332L24.333 20.332L20.999 22.332" fill="none" stroke="#30ab98" stroke-width="0.8335" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

@@ -5,6 +5,8 @@
 }
 html {
     font-size: 100%;
+  // メニューを開いてスクロールバーが消えても、表示幅を変えません。
+  scrollbar-gutter: stable;
 }
 body {
     font-family: var(--font-base);

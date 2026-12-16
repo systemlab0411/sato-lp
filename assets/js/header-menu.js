@@ -15,20 +15,6 @@ document.addEventListener('DOMContentLoaded', function() {
     let open = false;
     let previousInert = [];
 
-    const disclosure = nav.querySelector('.header__nav-disclosure');
-    const summary = disclosure && disclosure.querySelector('summary');
-    let mobileDisclosureOpen = disclosure ? disclosure.open : false;
-
-    function syncDisclosure() {
-        if (!disclosure || !summary) return;
-        // PCは企業一覧を常時展開。スマホでは元の開閉状態に戻します。
-        disclosure.open = mobile.matches ? mobileDisclosureOpen : true;
-        summary.inert = !mobile.matches;
-    }
-    if (disclosure) disclosure.addEventListener('toggle', function() {
-        if (mobile.matches) mobileDisclosureOpen = disclosure.open;
-    });
-
     function setOpen(next, restoreFocus) {
         const nextOpen = next;
         if (nextOpen && !open) {
@@ -58,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
             event.preventDefault();
             setOpen(false, true);
         } else if (event.key === 'Tab') {
-            const focusable = Array.from(header.querySelectorAll('a[href], button, summary')).filter(function(element) {
+            const focusable = Array.from(header.querySelectorAll('a[href], button')).filter(function(element) {
                 return !element.disabled && element.getClientRects().length > 0;
             });
             const first = focusable[0];
@@ -73,12 +59,10 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
     mobile.addEventListener('change', function() {
-        syncDisclosure();
         const focusWasInNav = nav.contains(document.activeElement);
         setOpen(false, focusWasInNav);
     });
     window.addEventListener('pageshow', function() { setOpen(false, false); });
-    syncDisclosure();
     header.classList.add('header--menu-ready');
     toggle.hidden = false;
     setOpen(false, false);

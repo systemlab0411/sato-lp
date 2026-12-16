@@ -177,10 +177,14 @@
             array(
                 'id' => 'company-saiseki',
                 'name' => '株式会社佐藤砕石',
-                'main_image' => array('src' => 'company-holdings-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '株式会社佐藤砕石の紹介用仮画像'),
+                'main_image' => array('src' => 'company-saiseki-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => '株式会社佐藤砕石の事務所外観'),
                 'main_image_sp' => array('src' => 'company-saiseki-main-sp.webp', 'width' => 1600, 'height' => 1200),
                 'main_image_tablet' => array('src' => 'company-saiseki-main-tablet.webp', 'width' => 2160, 'height' => 1215),
-                'gallery' => $home_company_placeholder_gallery,
+                'gallery' => array(
+                    'worker' => array('src' => 'company-saiseki-staff.webp', 'width' => 460, 'height' => 560, 'alt' => '砕石の前でヘルメットを着用する佐藤砕石のスタッフ'),
+                    'site' => array('src' => 'company-saiseki-machinery.webp', 'width' => 560, 'height' => 560, 'alt' => '砕石場に並ぶ重機'),
+                    'meeting' => array('src' => 'company-saiseki-plant.webp', 'width' => 600, 'height' => 400, 'alt' => '砕石プラントで稼働するホイールローダー'),
+                ),
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '街づくりに欠かせない資源を、<wbr>安定して届ける。',
                 'paragraphs' => array(
