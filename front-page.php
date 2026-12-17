@@ -9,7 +9,8 @@
             array('src' => 'hero-slide-03.webp', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-03-sp.webp', 'width' => 900, 'height' => 2160)),
             array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-04-sp.webp', 'width' => 900, 'height' => 2160)),
             array('src' => 'hero-slide-05.webp', 'width' => 1129, 'height' => 1268, 'sp' => array('src' => 'hero-slide-05-sp.webp', 'width' => 640, 'height' => 1536)),
-            array('src' => 'hero-slide-06.webp', 'width' => 883, 'height' => 991, 'sp' => array('src' => 'hero-slide-06-sp.webp', 'width' => 575, 'height' => 1380)),
+            array('src' => 'hero-slide-06.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-06-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-07.webp', 'width' => 883, 'height' => 991, 'sp' => array('src' => 'hero-slide-07-sp.webp', 'width' => 575, 'height' => 1380)),
         );
         ?>
         <div class="home-hero__photos" aria-hidden="true">
