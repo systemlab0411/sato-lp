@@ -240,7 +240,7 @@
                 'representative' => '佐藤 公泰',
                 'postal_code' => '700-0954',
                 'address' => '岡山県岡山市南区米倉123-7',
-                'business' => '総合建築業',
+                'business' => '総合建設業',
                 'capital' => '7,000',
                 'url' => 'https://k-takei.co.jp/',
             ),
