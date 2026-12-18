@@ -4,22 +4,22 @@
     <section class="home-hero" aria-labelledby="hero-title">
         <?php
         $hero_images = array(
-            array('src' => 'hero-slide-01.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-01-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-02.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-02-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-03.webp', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-03-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-04.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-04-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-05.webp', 'width' => 1129, 'height' => 1268, 'sp' => array('src' => 'hero-slide-05-sp.webp', 'width' => 640, 'height' => 1536)),
-            array('src' => 'hero-slide-06.webp', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-06-sp.webp', 'width' => 900, 'height' => 2160)),
-            array('src' => 'hero-slide-07.webp', 'width' => 883, 'height' => 991, 'sp' => array('src' => 'hero-slide-07-sp.webp', 'width' => 575, 'height' => 1380)),
+            array('src' => 'hero-slide-01.webp', 'alt' => '建設現場で図面を確認するスタッフ', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-01-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-02.webp', 'alt' => 'カフェのカウンターで接客するスタッフ', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-02-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-03.webp', 'alt' => 'OKAYAMA DREAM LAB.のエントランス', 'width' => 1400, 'height' => 1536, 'sp' => array('src' => 'hero-slide-03-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-04.webp', 'alt' => '明かりが灯る夕暮れの住宅', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-04-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-05.webp', 'alt' => '山々と街並みに囲まれたサッカースタジアム', 'width' => 1129, 'height' => 1268, 'sp' => array('src' => 'hero-slide-05-sp.webp', 'width' => 640, 'height' => 1536)),
+            array('src' => 'hero-slide-06.webp?ver=261218', 'alt' => '砕石プラントで稼働するホイールローダー', 'width' => 1368, 'height' => 1536, 'sp' => array('src' => 'hero-slide-06-sp.webp', 'width' => 900, 'height' => 2160)),
+            array('src' => 'hero-slide-07.webp', 'alt' => '施設内で車いすの利用者に寄り添う介護スタッフ', 'width' => 883, 'height' => 991, 'sp' => array('src' => 'hero-slide-07-sp.webp', 'width' => 575, 'height' => 1380)),
         );
         ?>
-        <div class="home-hero__photos" aria-hidden="true">
+        <div class="home-hero__photos">
             <div class="home-hero__track" id="hero-track" data-hero-speed="60">
                 <?php foreach ($hero_images as $hero_index => $hero_image) : ?>
                     <div class="home-hero__photo">
                         <picture>
                             <source media="(max-width: 1080px)" srcset="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['sp']['src']); ?>" width="<?php echo esc_attr($hero_image['sp']['width']); ?>" height="<?php echo esc_attr($hero_image['sp']['height']); ?>">
-                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['src']); ?>" width="<?php echo esc_attr($hero_image['width']); ?>" height="<?php echo esc_attr($hero_image['height']); ?>" alt=""<?php if ($hero_index === 0) : ?> fetchpriority="high"<?php endif; ?> decoding="async">
+                            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/images/' . $hero_image['src']); ?>" width="<?php echo esc_attr($hero_image['width']); ?>" height="<?php echo esc_attr($hero_image['height']); ?>" alt="<?php echo esc_attr($hero_image['alt']); ?>"<?php if ($hero_index === 0) : ?> fetchpriority="high"<?php endif; ?> decoding="async">
                         </picture>
                     </div>
                 <?php endforeach; ?>
@@ -178,13 +178,13 @@
             array(
                 'id' => 'company-saiseki',
                 'name' => '株式会社佐藤砕石',
-                'main_image' => array('src' => 'company-saiseki-main.webp', 'width' => 1366, 'height' => 1536, 'alt' => '株式会社佐藤砕石の事務所外観'),
-                'main_image_sp' => array('src' => 'company-saiseki-main-sp.webp', 'width' => 1600, 'height' => 1200),
-                'main_image_tablet' => array('src' => 'company-saiseki-main-tablet.webp', 'width' => 2160, 'height' => 1215),
+                'main_image' => array('src' => 'company-saiseki-main.webp?ver=261218-2', 'width' => 1366, 'height' => 1536, 'alt' => '砕石プラントで稼働するホイールローダー'),
+                'main_image_sp' => array('src' => 'company-saiseki-main-sp.webp?ver=261218-2', 'width' => 1600, 'height' => 1200),
+                'main_image_tablet' => array('src' => 'company-saiseki-main-tablet.webp?ver=261218-2', 'width' => 2160, 'height' => 1215),
                 'gallery' => array(
                     'worker' => array('src' => 'company-saiseki-staff.webp', 'width' => 460, 'height' => 560, 'alt' => '砕石の前でヘルメットを着用する佐藤砕石のスタッフ'),
                     'site' => array('src' => 'company-saiseki-machinery.webp', 'width' => 560, 'height' => 560, 'alt' => '砕石場に並ぶ重機'),
-                    'meeting' => array('src' => 'company-saiseki-plant.webp', 'width' => 600, 'height' => 400, 'alt' => '砕石プラントで稼働するホイールローダー'),
+                    'meeting' => array('src' => 'company-saiseki-plant.webp?ver=261218-2', 'width' => 600, 'height' => 400, 'alt' => '砕石場のベルトコンベヤーと砕石の山'),
                 ),
                 // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '街づくりに欠かせない資源を、<wbr>安定して届ける。',

@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 	// 同じ並びを後ろにつなぎ、半周した位置と先頭を一致させます。
 	photos.forEach((photo) => {
 		const clone = photo.cloneNode(true);
+		clone.setAttribute('aria-hidden', 'true');
 		clone.querySelectorAll('img').forEach((image) => image.removeAttribute('fetchpriority'));
 		track.appendChild(clone);
 	});
