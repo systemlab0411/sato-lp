@@ -1,3 +1,6 @@
+// headで実行し、PCメニューを初期化前に表示しないようにします。
+document.documentElement.classList.add('has-header-menu');
+
 document.addEventListener('DOMContentLoaded', function() {
     const header = document.querySelector('.header');
     if (!header) return;
@@ -6,14 +9,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const backdrop = header.querySelector('.header__backdrop');
     if (!toggle || !nav || !backdrop) return;
 
-    // CSSのnote mixinと同じ、1080px以下でメニューを切り替えます。
+    // 開閉処理は共通にし、1080pxでPC・スマホの表示だけを切り替えます。
     const mobile = window.matchMedia('(max-width: 1080px)');
     const background = Array.from(document.querySelectorAll('main, .footer'));
     let open = false;
     let previousInert = [];
 
     function setOpen(next, restoreFocus) {
-        const nextOpen = mobile.matches && next;
+        const nextOpen = next;
         if (nextOpen && !open) {
             previousInert = background.map(function(element) { return element.inert; });
             background.forEach(function(element) { element.inert = true; });
@@ -25,9 +28,9 @@ document.addEventListener('DOMContentLoaded', function() {
         document.documentElement.classList.toggle('has-mobile-menu', open);
         toggle.setAttribute('aria-expanded', String(open));
         toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-        nav.inert = mobile.matches && !open;
+        nav.inert = !open;
         backdrop.hidden = !open;
-        if (!open && restoreFocus && mobile.matches) toggle.focus();
+        if (!open && restoreFocus) toggle.focus();
     }
 
     toggle.addEventListener('click', function() { setOpen(!open, false); });
@@ -41,7 +44,7 @@ document.addEventListener('DOMContentLoaded', function() {
             event.preventDefault();
             setOpen(false, true);
         } else if (event.key === 'Tab') {
-            const focusable = Array.from(header.querySelectorAll('a[href], button, summary')).filter(function(element) {
+            const focusable = Array.from(header.querySelectorAll('a[href], button')).filter(function(element) {
                 return !element.disabled && element.getClientRects().length > 0;
             });
             const first = focusable[0];

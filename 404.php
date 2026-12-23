@@ -2,7 +2,7 @@
 <main class="main">
     <section class="u-page__header" aria-labelledby="notfound-title">
         <div class="cnt">
-            <div class="u-page__header-inner js-reveal-group" data-motion-delay="0.2" data-motion-stagger="0.16">
+            <div class="u-page__header-inner js-reveal-group js-reveal-group--intro" data-motion-delay="0.2" data-motion-stagger="0.16">
                 <p class="ttl-en js-reveal" lang="en">404 NOT FOUND</p>
                 <h1 class="ttl-ja js-reveal" id="notfound-title">ページが見つかりません</h1>
             </div>

@@ -2,7 +2,6 @@
 
 .u-page__header {
   padding-top: calc(130px + #{space-size(80px)});
-  padding-left: 210px;
   text-align: center;
   @include note {
     padding-top: 64px;
