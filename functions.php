@@ -47,49 +47,18 @@ function my_enqueue_scripts() {
     //GoogleFonts zen-kaku
     wp_enqueue_style('zen-kaku-gothic-new', 'https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
     wp_enqueue_style('jost', 'https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
-    //wp_enqueue_style('zen-kaku-gothic-new-500', get_template_directory_uri() . '/assets/fonts/zen-kaku-gothic-new-v16-japanese-500.woff2', array(), null, "all");
-    //wp_enqueue_style('zen-kaku-gothic-new-regular', get_template_directory_uri() . '/assets/fonts/zen-kaku-gothic-new-v16-japanese-regular.woff2', array(), null, "all");
-    //GoogleFonts sippori-mincho
-    // wp_enqueue_style('sippori-mincho', 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&display=swap');
-    //wp_enqueue_style('sippori-mincho-500', get_template_directory_uri() . '/assets/fonts/shippori-mincho-v15-japanese-500.woff2', array(), null, "all");
-    //wp_enqueue_style('sippori-mincho-regular', get_template_directory_uri() . '/assets/fonts/shippori-mincho-v15-japanese-regular.woff2', array(), null, "all");
 
-
-    //GoogleFonts work-sans
-    // wp_enqueue_style('work-sans', 'https://fonts.googleapis.com/css2?family=Work+Sans:wght@600&display=swap');
-    //slick
-    // wp_enqueue_style('slick-style', '//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css');
-    // swiper-css
-    wp_enqueue_style('swiper-css', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css');
-    //aos
-    // wp_enqueue_style('aos', 'https://unpkg.com/aos@2.3.1/dist/aos.css');
-    //fontawesome
-    // wp_enqueue_style('fontawesome', 'https://use.fontawesome.com/releases/v6.6.0/css/all.css');
     // original-CSS
     wp_enqueue_style('ress', 'https://unpkg.com/ress@4.0.0/dist/ress.min.css');
     //wp_enqueue_style("my", get_template_directory_uri() . "/assets/css/style.css", array(), filemtime(get_theme_file_path('/assets/css/style.css')), "all");
     wp_enqueue_style('mian-style', get_template_directory_uri(   ). '/assets/css/main.min.css', array(), filemtime( get_theme_file_path( '/assets/css/main.min.css')), 'all'); 
 
-    // drawer.css
-    //wp_enqueue_style('drawer-css', 'https://cdnjs.cloudflare.com/ajax/libs/drawer/3.2.2/css/drawer.min.css');
     // jQuery
     wp_enqueue_script('jquery');
-
-    // iScroll
-    //wp_enqueue_script('iscroll', 'https://cdnjs.cloudflare.com/ajax/libs/iScroll/5.2.0/iscroll.min.js', array('jquery'), null, true);
-    // drawer.js
-    //wp_enqueue_script('drawer-js', 'https://cdnjs.cloudflare.com/ajax/libs/drawer/3.2.2/js/drawer.min.js', array('jquery', 'iscroll'), null, true);
-    //slick
-    // wp_enqueue_script('slick-script', '//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js',  array(), null, true);
-    // wp_enqueue_script('clipboard.js', 'https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.11/clipboard.min.js', array(), false, array('strategy' => 'async','in_footer' => true));
     // gsap
     wp_enqueue_script('gsap-main','https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js', array(), false, array('strategy' => 'defer','in_footer' => true));
     // gsap scrollTrigger
     wp_enqueue_script('gsap-scroll','https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js', array('gsap-main'), false, array('strategy' => 'defer','in_footer' => true));
-    // swiper
-    wp_enqueue_script('swiper-script', 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js', array(), true);
-    //aos
-    // wp_enqueue_script('aos.js', 'https://unpkg.com/aos@2.3.1/dist/aos.js', array(), null, true);
     // original-js
     wp_enqueue_script("my", get_template_directory_uri() . "/assets/js/script.js", array("jquery"), filemtime(get_theme_file_path('/assets/js/script.js')), null, true);
     wp_enqueue_script('header-menu', get_template_directory_uri() . '/assets/js/header-menu.js', array(), filemtime(get_theme_file_path('/assets/js/header-menu.js')), false);
@@ -98,8 +67,6 @@ function my_enqueue_scripts() {
         wp_enqueue_script('home-hero-slideshow', get_template_directory_uri() . '/assets/js/hero-slideshow.js', array(), filemtime(get_theme_file_path('/assets/js/hero-slideshow.js')), true);
         wp_enqueue_script('home-company-scroll', get_template_directory_uri() . '/assets/js/company-scroll.js', array(), filemtime(get_theme_file_path('/assets/js/company-scroll.js')), true);
     }
-    //wp_enqueue_script('script.js', get_template_directory_uri() . '/assets/js/script.js', array(), false, true);
-    // wp_enqueue_script('init.js', get_template_directory_uri() . '/assets/js/init.min.js', array(), false, array('strategy' => 'async','in_footer' => true));
 }
 add_action('wp_enqueue_scripts', 'my_enqueue_scripts');
 
@@ -178,20 +145,29 @@ function wpcf7_autop_return_false() {
 } 
 
 // -----------------------------------------------------------------
-// クエリ前の処理
+// 投稿ページを公開しないLPのため、詳細・一覧は既存の404テンプレートで表示します。
 // -----------------------------------------------------------------
-function change_posts_per_page($query)
+function sato_disable_post_pages()
 {
-    if (is_admin() || !$query->is_main_query()) {
+    if (is_admin() || is_front_page()) {
         return;
     }
 
-    if ($query->is_home()) {
-        $query->set('posts_per_page', '10');
+    if (!is_singular('post') && !is_home() && !is_archive()) {
         return;
     }
+
+    global $wp_query;
+    $wp_query->set_404();
+    $wp_query->is_feed = false;
+    status_header(404);
+    nocache_headers();
+
+    // 404から投稿URLへ自動補正されるのを防ぎます。
+    remove_action('template_redirect', 'redirect_canonical');
+    remove_action('template_redirect', 'wp_old_slug_redirect');
 }
-add_action('pre_get_posts', 'change_posts_per_page');
+add_action('template_redirect', 'sato_disable_post_pages', 0);
 
 //カテゴリーで親カテゴリー以下で表示を指定する指示
 function post_is_in_descendant_category($cats, $_post = null)

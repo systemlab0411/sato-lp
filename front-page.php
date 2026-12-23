@@ -35,7 +35,7 @@
             <div class="home-concept__background js-parallax" aria-hidden="true">
                 <picture>
                     <source media="(max-width: 768px)" srcset="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background-sp.webp" width="900" height="2000">
-                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="2000" alt="" loading="lazy" decoding="async">
+                    <img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/concept-background.webp" width="2560" height="2000" alt="岡山の街並み" loading="lazy" decoding="async">
                 </picture>
             </div>
             <div class="home-concept__content cnt js-reveal-group js-reveal-group--reading-order" data-motion-stagger="0.35">
@@ -122,11 +122,10 @@
                 地域に根ざした事業を展開しています。</p>
         </div>
         <?php
-        // 写真確定までは仮画像を流用します。各社の配列で個別に差し替えられます。
         $home_company_placeholder_gallery = array(
-            'worker' => array('src' => 'company-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '現場で働くスタッフの仮画像'),
-            'site' => array('src' => 'company-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施設の仮画像'),
-            'meeting' => array('src' => 'company-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '打ち合わせの仮画像'),
+            'worker' => array('src' => 'company-worker.webp', 'width' => 460, 'height' => 560, 'alt' => '資料を使って説明する男性'),
+            'site' => array('src' => 'company-site.webp', 'width' => 560, 'height' => 560, 'alt' => '事務仕事をしている社員'),
+            'meeting' => array('src' => 'company-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => 'マーケティング支援の様子'),
         );
         $home_companies = array(
             array(
@@ -153,7 +152,7 @@
             array(
                 'id' => 'company-sato',
                 'name' => '佐藤建設株式会社',
-                'main_image' => array('src' => 'company-sato-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤建設株式会社の紹介用仮画像'),
+                'main_image' => array('src' => 'company-sato-main.webp', 'width' => 1368, 'height' => 1536, 'alt' => '佐藤建設株式会社の外観画像'),
                 'main_image_sp' => array('src' => 'company-sato-main-sp.webp', 'width' => 1600, 'height' => 1200),
                 'main_image_tablet' => array('src' => 'company-sato-main-tablet.webp', 'width' => 2160, 'height' => 1215),
                 'gallery' => array(
@@ -187,7 +186,6 @@
                     'site' => array('src' => 'company-saiseki-machinery.webp', 'width' => 560, 'height' => 560, 'alt' => '砕石場に並ぶ重機'),
                     'meeting' => array('src' => 'company-saiseki-plant.webp?ver=261218-2', 'width' => 600, 'height' => 400, 'alt' => '砕石場のベルトコンベヤーと砕石の山'),
                 ),
-                // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '街づくりに欠かせない資源を、<wbr>安定して届ける。',
                 'paragraphs' => array(
                     '道路や橋梁、建物など、社会インフラをつくるうえで欠かすことのできない砕石製品の製造・販売を行っています。',
@@ -207,8 +205,6 @@
                 'main_image' => array('src' => 'company-saiseki-sales-main.webp', 'width' => 656, 'height' => 738, 'alt' => '佐藤砕石販売株式会社の重機を運搬するトラック'),
                 'main_image_sp' => array('src' => 'company-saiseki-sales-main-sp.webp', 'width' => 1080, 'height' => 810),
                 'main_image_tablet' => array('src' => 'company-saiseki-sales-main-tablet.webp', 'width' => 1114, 'height' => 627),
-                // 'gallery' => $home_company_placeholder_gallery,
-                // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '資源を届け、<wbr>循環する街づくりを支える。',
                 'paragraphs' => array(
                     '佐藤砕石で製造された石材の販売・運搬をはじめ、重機・建設機械の運搬（回送）などを担っています。',
@@ -231,7 +227,6 @@
                     'site' => array('src' => 'company-takei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '施工した施設の全景'),
                     'meeting' => array('src' => 'company-takei-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '施工した住宅の外観'),
                 ),
-                // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '安心できる住環境を、<wbr>これからの暮らしへ。',
                 'paragraphs' => array(
                     '1984年の創業以来、岡山県を中心に総合建設業として歩んできた株式会社タケイ。公共施設をはじめとする建築工事から、住宅の新築・リフォームまで幅広く手がけています。',
@@ -256,7 +251,6 @@
                     'site' => array('src' => 'company-sanei-site.webp', 'width' => 560, 'height' => 560, 'alt' => '三栄工業株式会社のオフィス'),
                     'meeting' => array('src' => 'company-sanei-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '設備工事に取り組むスタッフ'),
                 ),
-                // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '建物の快適さと安心を、<wbr>見えないところから支える。',
                 'paragraphs' => array(
                     '岡山県南部を中心に、空調設備、給排水衛生設備、消防設備など、建物に欠かせない各種設備工事を手がけています。',
@@ -283,7 +277,6 @@
                     'site' => array('src' => 'company-fuyoukai-site.webp', 'width' => 560, 'height' => 560, 'alt' => '特別養護老人ホームあかりでの演奏会の様子'),
                     'meeting' => array('src' => 'company-fuyoukai-meeting.webp', 'width' => 600, 'height' => 400, 'alt' => '保育施設で子どもたちを見守るスタッフ'),
                 ),
-                // 原稿確定までは佐藤建設の情報を仮原稿として使用します。
                 'heading' => '地域に寄り添い、<wbr>人の暮らしを支える。',
                 'paragraphs' => array(
                     '岡山県勝央町を拠点に、特別養護老人ホーム「あかり」や短期入所生活介護を運営するほか、診療所や保育施設の受託運営など、福祉・医療・保育に関わる事業を展開しています。',
